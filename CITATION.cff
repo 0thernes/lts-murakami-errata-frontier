@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, Lean 4 formalization, or technical monograph, please cite it as below."
+type: software
+title: "lts-murakami-errata-frontier: Murakami-Ushijima Gram-Discriminant Errata, Projective Boundary Stratification, and Six-Kernel Soundness Audits"
+version: "1.0.0"
+date-released: "2026-12-07"
+license: "Apache-2.0"
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+repository-code: "https://github.com/Right2Solve/lts-murakami-errata-frontier"
+url: "https://Right2Solve.com"
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "Murakami-Ushijima"
+  - "hyperbolic tetrahedron"
+  - "projective stratification"
+  - "GL2 trace fibers"
+  - "Ehrenfeucht-Fraisse"
+  - "static analysis soundness"
+  - "Sybil-resistant escrow"
+  - "errata audit"

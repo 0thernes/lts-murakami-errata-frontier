@@ -1,0 +1,21 @@
+# Build artifacts & caches
+lean/.lake/
+rust/target/
+paper/build/
+c/*.exe
+cpp/*.exe
+asm/*.exe
+asm/*.obj
+stack/*.exe
+*.pdb
+*.ilk
+*.lib
+*.exp
+results/palomar_solution.export
+results/nanoda_config.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.tmp_audit/
+*.tmp
+*.log

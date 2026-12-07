@@ -1,0 +1,154 @@
+;; SPDX-License-Identifier: Apache-2.0
+;; Copyright (c) 2026 Alexander Stephen Donahue
+;;
+;; Independent Eshkol Exact-Integer Verifier for `lts-murakami-errata-frontier`
+;; Run with: eshkol-run eshkol/verify_murakami.esk
+;;
+;; HONEST LABELLING: Classical exact integer arithmetic in Eshkol;
+;; independent differential check, OUTSIDE the Lean 4.35.0 formal proof trust base.
+
+;; ---------------------------------------------------------------------------
+;; 1. Murakami-Ushijima Polynomial Coefficients, Discriminant & Gram Determinant
+;; ---------------------------------------------------------------------------
+(define (sq x) (* x x))
+
+(define (mu-c3 a b c d e f)
+  (let ((r1 (* a (* b c)))
+        (r2 (* b (* d f)))
+        (r3 (* a (* e f)))
+        (r4 (* c (* d e)))
+        (s1 (* a (* b (* d e))))
+        (s2 (* a (* c (* d f))))
+        (s3 (* b (* c (* e f)))))
+    (+ (+ (+ r1 r2) (+ r3 r4))
+       (+ (+ s1 s2) (+ s3 1)))))
+
+(define (mu-c2 a b c d e f)
+  (let ((r1 (* a (* b c)))
+        (r2 (* b (* d f)))
+        (r3 (* a (* e f)))
+        (r4 (* c (* d e)))
+        (s1 (* a (* b (* d e))))
+        (s2 (* a (* c (* d f))))
+        (s3 (* b (* c (* e f)))))
+    (- (+ (* r1 (+ r2 (+ r3 r4)))
+          (+ (* r2 (+ r3 r4)) (* r3 r4)))
+       (+ (* s1 (+ s2 (+ s3 1)))
+          (+ (* s2 (+ s3 1)) s3)))))
+
+(define (mu-c1 a b c d e f)
+  (let ((r1 (* a (* b c)))
+        (r2 (* b (* d f)))
+        (r3 (* a (* e f)))
+        (r4 (* c (* d e)))
+        (s1 (* a (* b (* d e))))
+        (s2 (* a (* c (* d f))))
+        (s3 (* b (* c (* e f)))))
+    (+ (+ (* (* r1 r2) (+ r3 r4)) (* (* r3 r4) (+ r1 r2)))
+       (+ (* (* s1 s2) (+ s3 1)) (* s3 (+ s1 s2))))))
+
+(define (mu-disc a b c d e f)
+  (let ((c3 (mu-c3 a b c d e f))
+        (c2 (mu-c2 a b c d e f))
+        (c1 (mu-c1 a b c d e f)))
+    (- (* c2 c2) (* 4 (* c3 c1)))))
+
+(define (det-cleared-gram u01 u02 u03 u12 u13 u23)
+  (let ((p (* u01 (* u02 (* u03 (* u12 (* u13 u23))))))
+        (s01 (- 0 (+ (* u01 u01) 1)))
+        (s02 (- 0 (+ (* u02 u02) 1)))
+        (s03 (- 0 (+ (* u03 u03) 1)))
+        (s12 (- 0 (+ (* u12 u12) 1)))
+        (s13 (- 0 (+ (* u13 u13) 1)))
+        (s23 (- 0 (+ (* u23 u23) 1))))
+    (let ((t1 (* 16 (* p p)))
+          (t2 (* -4 (+ (sq (* s01 (* u02 (* u03 (* u12 (* u13 u23))))))
+                       (+ (sq (* u01 (* s02 (* u03 (* u12 (* u13 u23))))))
+                          (+ (sq (* u01 (* u02 (* s03 (* u12 (* u13 u23))))))
+                             (+ (sq (* u01 (* u02 (* u03 (* s12 (* u13 u23))))))
+                                (+ (sq (* u01 (* u02 (* u03 (* u12 (* s13 u23))))))
+                                   (sq (* u01 (* u02 (* u03 (* u12 (* u13 s23)))))))))))))
+          (t3 (* (* 4 p) (+ (* s01 (* s02 (* s12 (* u03 (* u13 u23)))))
+                            (+ (* s01 (* s03 (* s13 (* u02 (* u12 u23)))))
+                               (+ (* s02 (* s03 (* s23 (* u01 (* u12 u13)))))
+                                  (* s12 (* s13 (* s23 (* u01 (* u02 u03))))))))))
+          (t4 (+ (sq (* s01 (* s23 (* u02 (* u03 (* u12 u13))))))
+                 (+ (sq (* s02 (* s13 (* u01 (* u03 (* u12 u23))))))
+                    (sq (* s03 (* s12 (* u01 (* u02 (* u13 u23)))))))))
+          (t5 (* (* -2 p) (+ (* s01 (* s23 (* s02 (* s13 (* u03 u12)))))
+                             (+ (* s01 (* s23 (* s03 (* s12 (* u02 u13)))))
+                                (* s02 (* s13 (* s03 (* s12 (* u01 u23))))))))))
+      (+ t1 (+ t2 (+ t3 (+ t4 t5)))))))
+
+(define (det-star a b c d e f) (det-cleared-gram a b f c e d))
+(define (det-lts a b c d e f) (det-cleared-gram a b c f e d))
+
+;; Link 1 checks
+(define w-lts (det-lts 1 1 1 -1 2 2))
+(define w-star (det-star 1 1 1 -1 2 2))
+(define w-disc (mu-disc 1 1 1 -1 2 2))
+(define imp-ok (if (and (= w-lts 0) (and (= w-star -64) (= w-disc -64))) 1 0))
+
+(define b-c3 (mu-c3 1 1 1 2 -3 -5))
+(define b-c2 (mu-c2 1 1 1 2 -3 -5))
+(define b-c1 (mu-c1 1 1 1 2 -3 -5))
+(define b-star (det-star 1 1 1 2 -3 -5))
+(define bnd-ok (if (and (= b-c3 0) (and (= b-c2 0) (and (= b-c1 1440) (= b-star 0)))) 1 0))
+
+(define reg-x2 (det-star 2 2 2 2 2 2))
+(define reg-ok (if (= reg-x2 (* -256 (* 729 11))) 1 0))
+
+;; ---------------------------------------------------------------------------
+;; 2. Link 2: Exact GL_2(F_p) Trace Fibers for p in {2, 3, 5, 7} + Composite p = 4
+;; ---------------------------------------------------------------------------
+(define (gl2-c-loop p ad b c acc)
+  (if (= c p) acc
+      (let ((det (modulo (+ ad (- p (modulo (* b c) p))) p)))
+        (gl2-c-loop p ad b (+ c 1) (if (= det 0) acc (+ acc 1))))))
+
+(define (gl2-b-loop p ad b acc)
+  (if (= b p) acc
+      (gl2-b-loop p ad (+ b 1) (gl2-c-loop p ad b 0 acc))))
+
+(define (gl2-a-loop p t a acc)
+  (if (= a p) acc
+      (let ((d (modulo (- (+ t p) a) p)))
+        (gl2-a-loop p t (+ a 1) (gl2-b-loop p (modulo (* a d) p) 0 acc)))))
+
+(define (gl2-count p t) (gl2-a-loop p t 0 0))
+
+(define gl2-ok
+  (if (and (= (gl2-count 2 0) 4)
+           (and (= (gl2-count 2 1) 2)
+                (and (= (gl2-count 3 0) 18)
+                     (and (= (gl2-count 3 1) 15)
+                          (and (= (gl2-count 5 0) 100)
+                               (and (= (gl2-count 5 1) 95)
+                                    (and (= (gl2-count 7 0) 294)
+                                         (and (= (gl2-count 7 1) 287)
+                                              (= (gl2-count 4 0) 44)))))))))
+      1 0))
+
+;; ---------------------------------------------------------------------------
+;; 3. Link 5: Sybil Step-Refutation Drain Checks
+;; ---------------------------------------------------------------------------
+(define sybil-ok
+  (if (and (= (* 3 (quotient 162 2)) 243)
+           (and (= (* 3 (quotient 93 2)) 138)
+                (= (* 3 (quotient 89 2)) 132)))
+      1 0))
+
+(display "ESHKOL exact algebraic verification for lts-murakami-errata-frontier (outside Lean trust base)")
+(newline)
+(display "ESHKOL mo326021_impeachment ") (display imp-ok) (newline)
+(display "ESHKOL projective_boundary_int ") (display bnd-ok) (newline)
+(display "ESHKOL regular_tetrahedron_x2 ") (display reg-ok) (newline)
+(display "ESHKOL gl2_primes_and_composite_p4 ") (display gl2-ok) (newline)
+(display "ESHKOL sybil_escrow_drains ") (display sybil-ok) (newline)
+(if (and (= imp-ok 1)
+         (and (= bnd-ok 1)
+              (and (= reg-ok 1)
+                   (and (= gl2-ok 1) (= sybil-ok 1)))))
+    (display "ESHKOL-PASS")
+    (display "ESHKOL-FAIL"))
+(newline)

@@ -1,0 +1,11 @@
+---
+description: Canonical rules for lts-murakami-errata-frontier (Build Standard v1.2.0)
+globs: ["**/*"]
+alwaysApply: true
+---
+
+Follow `AGENTS.md` in the repository root:
+- Author / copyright holder is `Alexander Stephen Donahue` (`Independent Researcher, Spokane, WA, USA`, ORCID `0009-0006-8168-9648`, `0_0@0thernes.art`). NEVER assert `"0thernes LLC"`.
+- Zero `sorry`, `admit`, `native_decide`, or custom `axiom` in Lean proof modules.
+- Enforce `R1`–`R8`: zero commit friction (commit straight to `main`), zero fabricated metrics (`R5`–`R6`), 10-class defect taxonomy (`R7`).
+- Preserve all outreach drafts in `outreach/` unsent pending human approval.

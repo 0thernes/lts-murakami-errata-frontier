@@ -1,0 +1,16 @@
+{
+  "engine": "tsotchke_qgtl_c11_differential_geometry",
+  "epistemic_label": "numerical_approximation_outside_lean_trust_base",
+  "status": "PASS",
+  "tetrahedron_cp1_pairs": 6,
+  "tetrahedron_cp1_exact_rad": 0.955316618124509,
+  "tetrahedron_cp1_max_err": 4.441e-16,
+  "phase_trichotomy_fubini_study_rad": {
+    "hyperbolic_u_half": 0.523598775598299,
+    "euclidean_u_third": 0.615479708670387,
+    "spherical_u_quarter": 0.659058035826409
+  },
+  "phase_trichotomy_max_err": 2.22e-16,
+  "fubini_study_metric_g_tt_mean": 0.249999997896,
+  "fubini_study_metric_max_err": 6.862e-09
+}

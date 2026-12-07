@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Apache-2.0
+schema_version: "1.0"
+name: "lts-murakami-errata-frontier"
+version: "1.0.0"
+author: "Alexander Stephen Donahue"
+orcid: "0009-0006-8168-9648"
+affiliation: "Independent Researcher, Spokane, WA, USA"
+contact: "0_0@0thernes.art"
+license_code: "Apache-2.0"
+license_docs: "CC-BY-4.0"
+lean_toolchain: "leanprover/lean4:v4.35.0"
+mathlib_free: true
+classical_choice_free: true
+challenge_module: "PalomarChallenge"
+solution_module: "PalomarSolution"
+comparator_config: "comparator.json"
+target_theorems:
+  - "Palomar.main_link1_murakami_ushijima"
+  - "Palomar.main_link2_gl2_trace_fibers"
+  - "Palomar.main_link3_matching_fpc"
+  - "Palomar.main_link4_auditstatic_soundness"
+  - "Palomar.main_link5_ledger_escrow_game"
+permitted_axioms:
+  - "propext"
+  - "Quot.sound"

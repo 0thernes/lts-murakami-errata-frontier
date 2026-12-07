@@ -1,0 +1,27 @@
+{
+  "title": "Murakami-Ushijima Gram-Discriminant Errata, Projective Boundary Stratification, and Six-Kernel Soundness Audits of Automated Formal-Mathematics Benchmarks",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-07",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Donahue, Alexander Stephen",
+      "affiliation": "Independent Researcher, Spokane, WA, USA",
+      "orcid": "0009-0006-8168-9648"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Murakami-Ushijima",
+    "hyperbolic geometry",
+    "finite fields",
+    "Ehrenfeucht-Fraisse",
+    "static analysis",
+    "mechanism design",
+    "errata"
+  ],
+  "notes": "Dual-licensed: code under Apache-2.0, monograph/docs/outreach/data under CC-BY-4.0. Independent research preprint (not peer reviewed). AI coding/proof-engineering assistance disclosed in paper and README."
+}

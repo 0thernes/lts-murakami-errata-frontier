@@ -1,0 +1,19 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1"
+  ],
+  "id": "did:web:right2solve.com:research:lts-murakami-errata-frontier",
+  "alsoKnownAs": [
+    "https://orcid.org/0009-0006-8168-9648",
+    "https://github.com/Right2Solve",
+    "https://github.com/0thernes"
+  ],
+  "controller": "https://orcid.org/0009-0006-8168-9648",
+  "service": [
+    {
+      "id": "#monograph",
+      "type": "ScholarlyArtifact",
+      "serviceEndpoint": "https://github.com/Right2Solve/lts-murakami-errata-frontier"
+    }
+  ]
+}

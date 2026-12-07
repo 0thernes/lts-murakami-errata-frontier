@@ -1,0 +1,16 @@
+name: Mathematical / Formal Erratum Report
+description: Report a theorem statement, axiom, citation, or fidelity issue
+labels: ["error"]
+body:
+  - type: input
+    id: artifact
+    attributes:
+      label: Affected File / Theorem
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verifiable Counterexample or Evidence
+    validations:
+      required: true

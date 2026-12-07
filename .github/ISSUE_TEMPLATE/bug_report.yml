@@ -1,0 +1,11 @@
+name: Bug Report
+description: Report a reproducible bug in scripts, polyglot engines, or build tooling
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Reproducible Summary
+      placeholder: Command executed, expected output, actual output
+    validations:
+      required: true

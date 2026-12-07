@@ -1,0 +1,11 @@
+title = "lts-murakami-errata-frontier gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow SHA-256 digests, ORCID identifiers, and vendored test vectors"
+regexes = [
+  '''0009-0006-8168-9648''',
+  '''[0-9a-f]{64}'''
+]

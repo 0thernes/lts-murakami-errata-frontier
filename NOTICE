@@ -1,0 +1,12 @@
+lts-murakami-errata-frontier
+Copyright (c) 2026 Alexander Stephen Donahue (ORCID 0009-0006-8168-9648)
+Independent Researcher, Spokane, WA, USA <0_0@0thernes.art>
+
+Code artifacts are licensed under the Apache License, Version 2.0 (see LICENSE).
+Manuscripts, PDFs, figures, outreach dossiers, datasets, and documentation are
+licensed under the Creative Commons Attribution 4.0 International License
+(CC-BY-4.0, see LICENSE-DOCS).
+
+Third-party MIT components (Moonlab WASM, QGTL differential_geometry.c, and
+quantum_rng mixer constants/functions) are vendored with full attribution in
+third_party/ and documented in THIRD_PARTY_NOTICES.md.

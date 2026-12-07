@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "upstream_commit": "9db3561",
+  "auditstatic_zerodays_live_upstream": {
+    "zeroday_4a_char_quote_swallow": {
+      "checks_count": 0,
+      "check_ids": [],
+      "code_contains_main": false
+    },
+    "zeroday_4b_multiline_arrow_iff": {
+      "checks_count": 0,
+      "check_ids": [],
+      "code_contains_main": true
+    },
+    "zeroday_4c_parens_true": {
+      "checks_count": 0,
+      "check_ids": [],
+      "code_contains_main": true
+    },
+    "zeroday_4d_guillemet_comment": {
+      "checks_count": 0,
+      "check_ids": [],
+      "code_contains_main": false
+    },
+    "zeroday_4e_postcolon_unused": {
+      "checks_count": 0,
+      "check_ids": [],
+      "code_contains_main": true
+    }
+  },
+  "auditstatic_zerodays_patched": {
+    "zeroday_4a_char_quote_swallow": {
+      "check_ids": [
+        "trivial-conclusion"
+      ],
+      "detected": true
+    },
+    "zeroday_4b_multiline_arrow_iff": {
+      "check_ids": [
+        "arrow-iff-precedence"
+      ],
+      "detected": true
+    },
+    "zeroday_4c_parens_true": {
+      "check_ids": [
+        "trivial-conclusion"
+      ],
+      "detected": true
+    },
+    "zeroday_4d_guillemet_comment": {
+      "check_ids": [
+        "trivial-conclusion"
+      ],
+      "detected": true
+    },
+    "zeroday_4e_postcolon_unused": {
+      "check_ids": [
+        "unused-variable"
+      ],
+      "detected": true
+    }
+  },
+  "ledgercore_sybil_live_upstream": {
+    "target_points_live_pointsOf": 105,
+    "step_points_each": 52,
+    "sybil_2handle_paid_unescrowed": 156,
+    "sybil_2handle_held": 0,
+    "self_1handle_paid": 0,
+    "self_1handle_held": 52,
+    "target_closed": false,
+    "excess_over_target": 51
+  },
+  "ledgercore_conservation_patch": {
+    "honest_external_bounty_per_step": 13,
+    "reducer_penalty_per_refuted_step": 52,
+    "sybil_3reduction_net_coalition_delta": -117
+  }
+}

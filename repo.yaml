@@ -1,0 +1,49 @@
+standard: "1.2.0"
+name: "lts-murakami-errata-frontier"
+description: "Commit-pinned forensic errata audit of Left to Solve (9db3561), 6-kernel zero-Mathlib Lean 4.35.0 formalization (89 theorems), 8-engine polyglot differential stack (20.8M finite-field tuples), live upstream zero-day replays, unified patches, and AMS-LaTeX monograph."
+owner: "Alexander Stephen Donahue"
+year: 2026
+project_type: "research"
+stack:
+  - "rust"
+  - "zig"
+  - "c-cpp"
+  - "python"
+  - "node"
+  - "other"
+flags:
+  public: true
+  package: false
+  visual: true
+  ui: false
+  native: true
+  ai: false
+  personal_data: false
+  service: false
+  deployed: false
+  api: false
+  perf: false
+  concurrent: false
+  numeric: true
+  experimental: true
+  ml: false
+  formal: true
+items:
+  A19: { status: done, evidence: "README.md, CITATION.cff, codemeta.json, .zenodo.json" }
+  A27: { status: n/a, note: "Static research repo + PDF monograph; GitHub Pages not deployed yet" }
+  B03: { status: done, evidence: "Fixed seeds in c/fuzz_auditstatic.c, stack/murakami_qrng.c, scripts/run_quantum_stack.py" }
+  B05: { status: done, evidence: "tests/test_suite.py, lean/LtsMurakami/AdversarialTests.lean, live negative tamper gate" }
+  B06: { status: done, evidence: "scripts/verify_six_kernels.py Gate 3 live negative tamper + tests/test_suite.py" }
+  B07: { status: done, evidence: "tests/test_lts_zerodays.mjs + AdversarialTests.lean regression checks" }
+  B08: { status: done, evidence: "lean/AXIOMS_VERBATIM.txt golden snapshot checked by scripts/check_readme_axioms.py" }
+  B11: { status: done, evidence: "scripts/run_polyglot_stack.py 8-engine bit-exact differential cross-check" }
+  B12: { status: done, evidence: "Safe Rust, Zig, ISO C11, C++20, NASM x86-64, Eshkol, and Python independent oracles" }
+  B14: { status: done, evidence: "Inversion duality (a..f -> a^-1..f^-1) & permutation tests in tests/test_suite.py" }
+  B20: { status: done, evidence: "Moonlab WASM (4.996e-16) and QGTL C11 (4.441e-16) float64 error tolerances" }
+  B23: { status: n/a, note: "Zero-Mathlib Lean 4.35.0 kernel proofs replace TLA+/Alloy model checking" }
+  B24: { status: done, evidence: "Lean 4.35.0 verified across 6 independent kernels + Safe Rust #![forbid(unsafe_code)]" }
+  B25: { status: n/a, note: "Lean 4.35.0 formal proofs + ISO C11 UBSan + 100k lexer fuzzer + 100% mutation suite" }
+  B28: { status: done, evidence: "docs/PREREGISTRATION.md 64-batch paired control with fixed seeds" }
+  B29: { status: done, evidence: "Paired sign-flip permutation tests in scripts/run_quantum_stack.py" }
+  B30: { status: done, evidence: "Cliff's delta and 10,000-resample 95% bootstrap CIs in results/qrng_statistical_report.json" }
+  B31: { status: done, evidence: "Holm-Bonferroni multiple-comparison adjustment in scripts/run_quantum_stack.py" }

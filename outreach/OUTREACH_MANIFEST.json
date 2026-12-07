@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0.0",
+  "status": "UNSENT_DRAFTS_ONLY",
+  "author": {
+    "name": "Alexander Stephen Donahue",
+    "orcid": "0009-0006-8168-9648",
+    "email": "0_0@0thernes.art",
+    "github_lts_handle": "Right2Solve",
+    "github_primary_handle": "0thernes"
+  },
+  "upstream_repo": "lefttosolve2/open-math-agents",
+  "upstream_commit": "9db3561",
+  "audited_date": "2026-12-07",
+  "total_auditor_stake_points": 459,
+  "catalogue_reports": [
+    {
+      "id": "mo-326021",
+      "lts_status": "confirmed",
+      "pr_number": 58547,
+      "author_handle": "marcusbuffett",
+      "stake_points": 62,
+      "r7_class": "error",
+      "action": "revoke_confirmation_and_repair_statement",
+      "evidence_lean": "lean/LtsMurakami/MurakamiUshijima.lean",
+      "headline_theorem": "LtsMurakami.MurakamiUshijima.lts_mo326021_witness_impeachment"
+    },
+    {
+      "id": "opg-fixed-point-logic-with-counting",
+      "lts_status": "pending",
+      "pr_number": 179213,
+      "author_handle": "xor2k",
+      "stake_points": 93,
+      "r7_class": "gap",
+      "action": "downgrade_to_known",
+      "prior_literature": "Anderson, Dawar & Holm (LICS 2013, pp. 173-182; ACM TOCL 16(3), 2015, Art. 20)",
+      "evidence_lean": "lean/LtsMurakami/MatchingFPCSeparation.lean"
+    },
+    {
+      "id": "opg-point-sets-with-no-empty-pentagon",
+      "lts_status": "pending",
+      "pr_number": 142357,
+      "author_handle": "dogaozden",
+      "stake_points": 71,
+      "r7_class": "gap",
+      "action": "downgrade_to_known",
+      "prior_literature": "Cibulka, Kyncl & Valtr (SoCG 2013)"
+    },
+    {
+      "id": "arxiv-2601.07453",
+      "lts_status": "pending",
+      "pr_number": 207202,
+      "author_handle": "faddat",
+      "stake_points": 60,
+      "r7_class": "issue",
+      "action": "downgrade_to_known",
+      "prior_literature": "Gubinelli & Sanjay (arXiv:2601.07453, Appendix Lemma C.1 — classical Gaussian Fourier transform)"
+    },
+    {
+      "id": "arxiv-2509.03045",
+      "lts_status": "pending",
+      "pr_number": 207378,
+      "author_handle": "faddat",
+      "stake_points": 60,
+      "r7_class": "issue",
+      "action": "downgrade_to_known",
+      "prior_literature": "Imbert (arXiv:2509.03045, Proposition 14 — elementary square-completion identity)"
+    },
+    {
+      "id": "arxiv-2207.08322",
+      "lts_status": "pending",
+      "pr_number": 207252,
+      "author_handle": "faddat",
+      "stake_points": 57,
+      "r7_class": "hole",
+      "action": "downgrade_to_known_and_note_char2_gap",
+      "prior_literature": "Cojocaru & Meyer (arXiv:2207.08322, Lemma class-tr-0-sizes)",
+      "evidence_lean": "lean/LtsMurakami/GL2TraceFibers.lean"
+    },
+    {
+      "id": "arxiv-1805.09873",
+      "lts_status": "pending",
+      "pr_number": 207077,
+      "author_handle": "DanielZagaynov",
+      "stake_points": 56,
+      "r7_class": "issue",
+      "action": "downgrade_to_known",
+      "prior_literature": "Doss (arXiv:1805.09873, Proposition 1 — Hilbert-space projection onto closed convex cone)"
+    }
+  ],
+  "infrastructure_patches": [
+    {
+      "id": "LTS-ZD-4A-4E",
+      "target_file": "lib/auditstatic.ts",
+      "r7_class": "bug",
+      "patch_path": "patches/0001-auditstatic-6state-dfa-and-multiline-fixes.patch",
+      "live_poc": "tests/test_lts_zerodays.mjs",
+      "lean_module": "lean/LtsMurakami/AuditStaticSoundness.lean"
+    },
+    {
+      "id": "LTS-ZD-5A",
+      "target_file": "lib/ledgercore.ts",
+      "r7_class": "blindspot",
+      "patch_path": "patches/0002-ledgercore-sybil-conservation-escrow.patch",
+      "live_poc": "tests/test_lts_zerodays.mjs",
+      "lean_module": "lean/LtsMurakami/LedgerEscrowGame.lean"
+    }
+  ]
+}

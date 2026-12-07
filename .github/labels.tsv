@@ -1,0 +1,11 @@
+name	color	description
+bug	d73a4a	R7 finding class: defective code or lexer/tool implementation
+error	b60205	R7 finding class: mathematical, formalization, or factual error
+issue	fbca04	R7 finding class: operational or catalogue classification issue
+problem	e99695	R7 finding class: structural or algorithmic problem
+concern	f9d0c4	R7 finding class: verification, reproducibility, or scope concern
+dilemma	c5def5	R7 finding class: explicit design tradeoff requiring decision
+conflict	5319e7	R7 finding class: contradiction across specs, docs, or code
+gap	0075ca	R7 finding class: missing coverage, literature citation, or test
+hole	006b75	R7 finding class: missing edge case such as char p=2 or boundary
+blindspot	000000	R7 finding class: unmodeled threat, Sybil vector, or epistemic boundary

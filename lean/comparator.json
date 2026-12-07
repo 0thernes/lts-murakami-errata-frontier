@@ -1,0 +1,16 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "Palomar.main_link1_murakami_ushijima",
+    "Palomar.main_link2_gl2_trace_fibers",
+    "Palomar.main_link3_matching_fpc",
+    "Palomar.main_link4_auditstatic_soundness",
+    "Palomar.main_link5_ledger_escrow_game"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

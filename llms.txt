@@ -1,0 +1,18 @@
+# lts-murakami-errata-frontier
+
+> Commit-pinned forensic errata audit of `lefttosolve2/open-math-agents` (commit `9db3561`), 6-kernel zero-Mathlib Lean 4.35.0 formalization (89 theorems across 5 linked modules), 8-engine native polyglot stack (20.8M finite-field tuples), 3 numerical/statistical suites, live upstream zero-day replays, unified patches, and AMS-LaTeX monograph.
+> Author: Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA).
+> Dual License: Apache-2.0 (code) / CC-BY-4.0 (manuscript, docs, outreach, data).
+
+## Key Entrypoints
+- [README.md](README.md): Complete overview, verbatim `#print axioms` receipts, and verification commands.
+- [AGENTS.md](AGENTS.md): Build Standard v1.2.0 rules (`R1`–`R8`), legal hygiene, and commands.
+- [CLAIMS.md](CLAIMS.md): Claim-to-artifact provenance matrix separating Lean proofs from external oracles.
+- [LIMITATIONS.md](LIMITATIONS.md): Explicit epistemic boundaries, axiom scope, and limitations.
+- [REPLICATION.md](REPLICATION.md): Step-by-step clean-room reproduction commands.
+- [lean/LtsMurakami.lean](lean/LtsMurakami.lean): Root zero-Mathlib Lean 4.35.0 library importing all 5 frontier modules.
+- [lean/VerifyAxioms.lean](lean/VerifyAxioms.lean): Exhaustive `#print axioms` audit (52 theorems, 0 sorry, 0 native_decide).
+- [outreach/LTS_REVIEW_REPORTS_459PTS.md](outreach/LTS_REVIEW_REPORTS_459PTS.md): Ready-to-file unsent GitHub Review Reports (459 Auditor stake points).
+- [docs/LTS_LOGIN_AND_SPOILER_PLAYBOOK.md](docs/LTS_LOGIN_AND_SPOILER_PLAYBOOK.md): Source-verified LTS GitHub/SSH/Auditor setup and 60-day voting gate guide.
+- [docs/MASTER_PROMPT_RIGHT2SOLVE_V3.md](docs/MASTER_PROMPT_RIGHT2SOLVE_V3.md): Upgraded Master Adversarial Prompt v3.0.
+- [paper/main.tex](paper/main.tex): Publication-grade AMS-LaTeX monograph (`dist/Donahue_2026_lts_murakami_errata_frontier.pdf`).

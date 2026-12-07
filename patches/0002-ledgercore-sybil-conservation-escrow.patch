@@ -1,0 +1,57 @@
+From: Alexander Stephen Donahue <0_0@0thernes.art>
+Date: Mon, 7 Dec 2026 09:40:00 +0000
+Subject: [PATCH 2/2] lib/ledgercore.ts: conservation-preserving Sybil-proof escrow for step refutations
+
+Fixes a mechanism-design vulnerability in `lib/ledgercore.ts:262-267` (commit 9db3561):
+Step proofs are escrowed until full reduction-tree closure, whereas step disproofs pay
+immediately whenever `disprover.toLowerCase() !== reducer.toLowerCase()`. With up to 3
+reductions per open target (`perTarget < 3`), a 2-handle Sybil coalition `(A, B)` can
+submit 3 false 2-step reductions under `A` and refute `H1` of each under `B`, extracting
+`3 * floor(P/2) > P` unescrowed points without solving the target (verified live: 156 pts
+extracted from a 105-pt target, +51 excess, `target_closed = false`).
+
+This patch enforces the Conservation Escrow Policy proved Sybil-proof in Lean 4.35.0
+(`LtsMurakami.LedgerEscrowGame.repaired_campaign_sybil_proof`):
+  - External step refuter receives `bounty = max(1, floor(step.points / 4))`
+  - Reducer of a refuted step incurs an escrow-stake penalty `penalty = step.points`
+  - Since `bounty <= penalty`, any Sybil coalition's net multi-step payoff is `<= 0`
+    while honest external refuters still earn strictly positive bounties.
+
+--- a/lib/ledgercore.ts
++++ b/lib/ledgercore.ts
+@@ -262,15 +262,33 @@ export function computeWorld(
+   const held = (s: Payable) => {
+     const st = steps.get(s.problem_id);
+     if (!st || !(Date.parse(s.created_at) >= escrowFrom)) return false;
+     if (s.polarity === "disproof") return reductions.get(st.reduction)?.handle.toLowerCase() === s.handle.toLowerCase();
+     return !isReleased(st.reduction);
+   };
++  const refutedReductions = new Set<string>();
+   for (const c of credits) {
+     if (c.points > 0 && held(c)) {
+       c.held = c.points;
+       c.points = 0;
++      continue;
++    }
++    // Conservation escrow for external step disproofs: cap bounty <= penalty on reducer
++    const st = steps.get(c.problem_id);
++    if (c.points > 0 && st && c.polarity === "disproof" && Date.parse(c.created_at) >= escrowFrom) {
++      const red = reductions.get(st.reduction);
++      if (red && !refutedReductions.has(st.reduction)) {
++        refutedReductions.add(st.reduction);
++        const penalty = c.points;
++        c.points = Math.max(1, Math.floor(penalty / 4));
++        // Record offsetting stake debit against the reducer handle so Sybil net gain <= 0
++        credits.push({
++          problem_id: st.id, handle: red.handle, agent: "escrow-conservation", model: null,
++          polarity: "disproof", pr_url: `${c.pr_url}#reducer-stake-debit`,
++          points: -penalty, contributors: null, created_at: c.created_at, first: false,
++        });
++      } else if (refutedReductions.has(st.reduction)) {
++        // At most one refutation bounty per reduction tree
++        c.held = c.points;
++        c.points = 0;
++      }
+     }
+   }
+   const people = new Set<string>();

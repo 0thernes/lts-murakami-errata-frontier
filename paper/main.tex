@@ -1,0 +1,364 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.9in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[obeyspaces,spaces]{url}
+\def\UrlBreaks{\do\/\do-\do_\do.\do:\do=\do\ }
+\usepackage[hidelinks,colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\definecolor{NavyBlue}{RGB}{27,54,93}
+\definecolor{Crimson}{RGB}{178,34,52}
+\definecolor{BoxBg}{RGB}{244,247,251}
+
+% Allow clean line breaks inside long code identifiers without overfull hboxes
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\emergencystretch=2em
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Donahue (2026) --- Murakami--Ushijima Errata \& LTS Soundness}}
+\fancyhead[R]{\footnotesize\textsc{Preprint (Not Peer Reviewed)}}
+\fancyfoot[L]{\footnotesize Alexander Stephen Donahue \textbar{} ORCID \code{0009-0006-8168-9648}}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\title{\vspace{-2.2em}\textbf{Murakami--Ushijima Gram-Discriminant Errata,\\
+Projective Boundary Stratification, and Six-Kernel Soundness Audits\\
+of Automated Formal-Mathematics Benchmarks}}
+
+\author{Alexander Stephen Donahue\\
+\small Independent Researcher, Spokane, WA, USA\\
+\small ORCID: \href{https://orcid.org/0009-0006-8168-9648}{\code{0009-0006-8168-9648}} \quad\textbar\quad \code{0_0@0thernes.art}\\
+\small \url{https://Right2Solve.com} \quad\textbar\quad \url{https://github.com/Right2Solve} \quad\textbar\quad \url{https://github.com/0thernes}}
+
+\date{\vspace{-0.4em}December 7, 2026 \quad\textbar\quad Version 1.0.0}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\vspace{-1.2em}
+
+\begin{abstract}
+\footnotesize
+We present a commit-pinned forensic errata audit of the Left to Solve formal-mathematics platform (\code{lefttosolve.com}, \code{wiki.lefttosolve.com}, and \code{lefttosolve2/open-math-agents} at commit \code{9db3561}, audited December~7, 2026) paired with a five-link, zero-Mathlib Lean~4.35.0 formalization independently verified across all six Lean~4.35.0 kernels (\code{lean --wfail}, \code{leanchecker --fresh}, \code{leanchecker-paranoid --fresh}, \code{con-leche --verified}, \code{con-ron --verified}, and \code{nanoda_bin}) and differentially cross-checked across an eight-engine native polyglot stack (Safe Rust, Zig, ISO~C11 + UBSan + fuzzer + mutation suite, ISO~C++20 \code{constexpr}, hand-written x86-64 NASM Assembly, Eshkol, and Python) plus three numerical/statistical suites (Moonlab WASM, QGTL C11 differential geometry, and a pre-registered 64-batch paired mixer-vs-PRNG control).
+First, we impeach the maintainer-confirmed disproof of MathOverflow \#326021 (\code{mo-326021}, PR~\#58547, 62~pts): the formalization transposed edges $c \leftrightarrow f$ ($a_3 \leftrightarrow a_6$) in the $4\times 4$ Murakami--Ushijima Gram matrix, violating \code{VERIFY.md}~\S3. We prove the universal denominator-cleared discriminant identity $\Delta(Q) = (abcdef)^2 \det(2 G^\star)$ in Lean~4 without Maple or Mathlib, discover genuine pure-integer $(1,1,1,2,-3,-5)$ and Eisenstein $\mathbb{Z}[\sqrt{-3}]$ counterexamples to even the repaired affine biconditional, establish the exact projective $\mathbb{P}^1$ stratification on $\{c_3 \neq 0 \wedge c_1 \neq 0\}$, and map finite-field boundary emergence exhaustively over $20{,}814{,}016$ tuples in $(\mathbb{F}_p^\times)^6$ ($p \in \{3,5,7,11,13,17\}$).
+Second, we audit six additional pending high-value entries totaling $459$ Auditor-Track stake points—including \code{opg-fixed-point-logic-with-counting} (93~pts, solved by Anderson--Dawar--Holm, LICS 2013) and \code{arxiv-2207.08322} (57~pts, omitting characteristic $p=2$)—proving constructive $\mathrm{GL}_2(\mathbb{F}_p)$ trace fibers for all primes $p \ge 2$ and an Ehrenfeucht--Fra\"iss\'e first-order inexpressibility theorem for perfect matchings.
+Third, we demonstrate live against verbatim upstream TypeScript five deterministic bypasses in \code{lib/auditstatic.ts} (53.36\% bypass rate under 100{,}000-case UBSan fuzzing, reduced to 0\% by our formally verified 6-state DFA patch) and a two-handle Sybil step-refutation drain in \code{lib/ledgercore.ts} extracting $156$ unescrowed points from a $105$-point open target, neutralized by a formally proved conservation escrow law ($\text{bounty} \le \text{penalty}$).
+\end{abstract}
+
+\vspace{0.2em}
+\noindent\fcolorbox{NavyBlue}{BoxBg}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\scriptsize\raggedright
+\textbf{How to Cite \& Epistemic Status (Playbook v1.3):} \emph{Not peer reviewed (independent technical preprint).}
+\textbf{Trust Boundary:} All 89 formal theorems in \code{lean/LtsMurakami/} are kernel-checked across 6 independent Lean~4.35.0 kernels (zero Mathlib, zero \code{sorry}, zero \code{native_decide}, zero custom axioms; 52 exported theorems audited by \code{VerifyAxioms.lean}, of which 6 use zero axioms and 24 use zero \code{Classical.choice}). All native polyglot engines, live Node.js replays, Moonlab WASM, QGTL C11 geometry (\code{numerical_approximation}), and the 64-batch Tsotchke mixer vs \code{xorshift64*} control (\code{classical_prng_control_not_quantum_hardware}) lie strictly \emph{outside} the Lean proof trust base. Mega-Atlas scope: $0 / 1{,}900$ (this monograph targets a zero-overlap 7-entry Left to Solve audit plus 5 infrastructure zero-days, not the Mega-Atlas corpus).\par
+\vspace{0.25em}
+\texttt{@misc\{donahue2026murakami, author=\{Donahue, Alexander Stephen\}, title=\{Murakami--Ushijima Gram-Discriminant Errata, Projective Boundary Stratification, and Six-Kernel Soundness Audits of Automated Formal-Mathematics Benchmarks\}, year=\{2026\}, month=\{dec\}, note=\{Preprint v1.0.0; ORCID 0009-0006-8168-9648\}\}}
+}}
+
+\section{Introduction and Audit Scope}
+
+Large-scale crowdsourced and agent-driven formalization repositories promise machine-checked mathematical certainty, yet their end-to-end integrity depends on three layers outside the proof assistant's logical kernel: (i)~faithful statement transcription from mathematical literature into Lean~4~\cite{demoura2021}, (ii)~sound catalogue triage separating genuine open problems from already-published results, and (iii)~sound static-analysis and incentive-ledger software surrounding the proof checker.
+
+We perform a reproducible, commit-pinned audit of \code{lefttosolve2/open-math-agents}~\cite{openmathagents2026} at commit \code{9db3561} (December~7, 2026), together with its web portals \code{lefttosolve.com} and \code{wiki.lefttosolve.com}. Every target in this work was screened against eleven prior independent audit suites to guarantee \textbf{zero overlap}. Table~\ref{tab:targets} summarizes the seven audited catalogue targets ($459$ total Auditor-Track stake points) and two infrastructure subsystems, each classified strictly under Build Standard v1.2.0 Rule~\code{R7}'s ten-class defect taxonomy (\code{bug}, \code{error}, \code{issue}, \code{problem}, \code{concern}, \code{dilemma}, \code{conflict}, \code{gap}, \code{hole}, \code{blindspot}).
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-overlap audited catalogue entries and infrastructure targets on \code{lefttosolve2/open-math-agents} (commit \code{9db3561}, audited 2026-12-07).}
+\label{tab:targets}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llrrlL@{}}
+\toprule
+\textbf{Target / Subsystem} & \textbf{Status} & \textbf{PR} & \textbf{Stake} & \textbf{R7} & \textbf{Core Defect / Resolution} \\
+\midrule
+\code{mo-326021} & \textbf{conf.} & \#58547 & 62 & \code{error} & $c \leftrightarrow f$ typo exploited (\code{VERIFY.md}~\S3) \\
+\code{opg-fixed-point-logic-with-counting} & pend. & \#179213 & 93 & \code{gap} & Proved 2013/2015~\cite{anderson2013,anderson2015} \\
+\code{opg-point-sets-with-no-empty-pentagon} & pend. & \#142357 & 71 & \code{gap} & Header cites SoCG 2013 solution \\
+\code{arxiv-2601.07453} & pend. & \#207202 & 60 & \code{issue} & Classical Gaussian Fourier lemma~\cite{gubinelli2026} \\
+\code{arxiv-2509.03045} & pend. & \#207378 & 60 & \code{issue} & 16-line square-completion Prop.~14~\cite{imbert2025} \\
+\code{arxiv-2207.08322} & pend. & \#207252 & 57 & \code{hole} & Known lemma~\cite{cojocaru2022} + omits $p=2$ \\
+\code{arxiv-1805.09873} & pend. & \#207077 & 56 & \code{issue} & Classical Hilbert cone projection~\cite{doss2018} \\
+\midrule
+\code{lib/auditstatic.ts} & prod. & --- & --- & \code{bug} & 5 live static-audit bypasses (4A--4E) \\
+\code{lib/ledgercore.ts} & prod. & --- & --- & \code{blindspot} & 2-handle Sybil step-refutation drain \\
+\midrule
+\textbf{Total Catalogue Stake} & \textbf{1+6} & --- & \textbf{459} & --- & All verified + constructive patches \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Rather than stopping at forensic error reporting, we weave all findings into a five-link mathematical and formal-verification chain inside a standalone zero-Mathlib Lean~4.35.0 library (\code{lean/LtsMurakami/}, 89 theorems):
+\begin{enumerate}
+  \item \textbf{Link 1 (\code{MurakamiUshijima.lean}):} Exact universal discriminant identity, impeachment of confirmed PR~\#58547, genuine pure-integer and Eisenstein counterexamples, projective $\mathbb{P}^1$ biconditional, and regular-tetrahedron $\mathbb{H}^3 / \mathbb{E}^3 / \mathbb{S}^3$ phase trichotomy.
+  \item \textbf{Link 2 (\code{GL2TraceFibers.lean}):} Characteristic-agnostic $\mathrm{GL}_2(\mathbb{F}_p)$ trace-fiber theorem for all primes $p \ge 2$ (repairing the $p=2$ omission in \code{arxiv-2207.08322}), composite $p=4$ failure proof, and exhaustive finite-field Murakami--Ushijima boundary census up to $(\mathbb{F}_{17}^\times)^6$.
+  \item \textbf{Link 3 (\code{MatchingFPCSeparation.lean}):} Zero-\code{Classical.choice} Ehrenfeucht--Fra\"iss\'e collapse of pure first-order logic on cliques $K_n$, proving $\mathrm{FO}$ cannot express perfect matching while counting separates it cleanly.
+  \item \textbf{Link 4 (\code{AuditStaticSoundness.lean}):} Formal semantics of LTS's naive \code{splitLean}, constructive proof of all four bypasses, universal string-swallowing erasure theorem, and soundness proof of our repaired 6-state Lean~4 lexer DFA.
+  \item \textbf{Link 5 (\code{LedgerEscrowGame.lean}):} Exact formal model of LTS step-refutation escrow, proof of multi-reduction Sybil extraction exceeding target bounty ($3\lfloor P/2\rfloor > P$), and universal multi-step Sybil resistance under Conservation Escrow ($\text{bounty} \le \text{penalty}$).
+\end{enumerate}
+
+\FloatBarrier
+\section{Link 1: Murakami--Ushijima Discriminant Identity, Confirmed-Proof Impeachment, and Projective Stratification}
+
+\subsection{The Murakami--Ushijima Volume Polynomial and Gram Matrix}
+
+For a generalized hyperbolic tetrahedron with exponentiated dihedral parameters $\mathbf{u} = (a,b,c,d,e,f) \in (\mathbb{C}^\times)^6$ (where $a = e^{i A}$ for dihedral angle $A$, so $-2\cos A = -(a + a^{-1})$), Murakami and Ushijima~\cite{murakami2005} associate the quartic difference polynomial
+\begin{equation}\label{eq:mu-poly}
+  P(t) = (t + abc)(t + bdf)(t + aef)(t + cde) - (t - abde)(t - acdf)(t - bcef)(t - 1).
+\end{equation}
+Because the $t^4$ terms cancel identically and the constant terms both equal $(abcdef)^2$ up to sign cancellation $(abc)(bdf)(aef)(cde) - (abde)(acdf)(bcef)(1) = 0$, $P(t)$ factors identically as
+\begin{equation}\label{eq:mu-factored}
+  P(t) = t \cdot Q(t) = t\,(c_3 t^2 + c_2 t + c_1),
+\end{equation}
+with $c_3, c_2, c_1 \in \mathbb{Z}[a,b,c,d,e,f]$ given by the sums and differences of elementary symmetric polynomials of $(abc, bdf, aef, cde)$ and $(abde, acdf, bcef, 1)$.
+
+In the true face-incidence convention of Murakami--Ushijima~\cite{murakami2005}, the four faces correspond to the four triples $(a,b,c)$, $(b,d,f)$, $(a,e,f)$, $(c,d,e)$, placing the six off-diagonal edge parameters in slots $(01, 02, 03, 12, 13, 23) = (a, b, f, c, e, d)$ inside the scaled symmetric Gram matrix $2 G^\star$ having diagonal entries $2$ and off-diagonal entries $-(x + x^{-1})$. Clearing denominators by $(abcdef)^2$ produces the integer polynomial $\mathrm{detClearedStar}(\mathbf{u}) = (abcdef)^2 \det(2 G^\star)$.
+
+\begin{theorem}[Universal Murakami--Ushijima Discriminant Identity; \code{MurakamiUshijima.lean}]\label{thm:mu-universal}
+For all $\mathbf{u} = (a,b,c,d,e,f) \in \mathbb{Z}^6$ (and hence over every commutative ring $R$), the reduced quadratic discriminant $\Delta(Q) = c_2^2 - 4 c_3 c_1$ satisfies the exact polynomial identity
+\begin{equation}\label{eq:mu-identity}
+  c_2(\mathbf{u})^2 - 4\,c_3(\mathbf{u})\,c_1(\mathbf{u}) \;=\; (abcdef)^2 \det\!\big(2 G^\star(\mathbf{u})\big).
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:mu-universal} directly answers Daniil Rudenko's MathOverflow \#326021 question~\cite{rudenko2019} (\emph{``How to prove it? I was able only to verify it in Maple''}) with a machine-checked Lean~4.35.0 kernel proof independent of Maple or Mathlib, additionally verified across all $7^6 = 117{,}649$ integer grid points $[-3,3]^6$ in Safe Rust (zero mismatches) and across $1{,}280{,}000$ random tuples in ISO~C11 (zero mismatches).
+
+\subsection{Impeachment of Maintainer-Confirmed PR \#58547 (\texorpdfstring{\code{mo-326021}}{mo-326021})}
+
+Inspection of \code{data/extra3.json.gz} and \code{statements/mo-326021.lean} in \code{open-math-agents}~\cite{openmathagents2026} reveals that Rudenko's original MathOverflow post transcribed slots $(03, 12)$ as $(c, f)$ rather than $(f, c)$—swapping opposite edges $a_3 \leftrightarrow a_6$ to yield the misprinted matrix $G_{\mathrm{LTS}}$ with slot order $(a,b,c,f,e,d)$. PR~\#58547 (\code{@marcusbuffett}, 62~pts, marked \code{confirmed} on December~3, 2026) refuted \code{statements/mo-326021.lean} in 11 lines via the single tuple $(1,1,1,-1,2,2)$.
+
+\begin{theorem}[Zero-Axiom Impeachment of PR \#58547; \code{lts_mo326021_witness_impeachment}]\label{thm:impeach}
+At $(a,b,c,d,e,f) = (1,1,1,-1,2,2)$:
+\[
+  \mathrm{detClearedLTS}(1,1,1,-1,2,2) = 0, \qquad
+  \mathrm{detClearedStar}(1,1,1,-1,2,2) = -64 \neq 0, \qquad
+  \Delta(Q) = -64.
+\]
+\end{theorem}
+
+Because the confirmed witness vanishes \emph{solely} due to the transcribed $c \leftrightarrow f$ misprint while the true Murakami--Ushijima Gram determinant is $-64$, PR~\#58547 violates Left to Solve's own \code{VERIFY.md}~\S3 prohibition against disproofs that only exploit a misprint in the source text. Theorem~\ref{thm:impeach} depends on \textbf{zero axioms} (\code{[]}) in Lean~4.35.0.
+
+\subsection{Genuine Projective Counterexamples to Even the Repaired Affine Claim}
+
+Remarkably, repairing $G_{\mathrm{LTS}} \mapsto G^\star$ does \emph{not} make the affine $(\mathbb{C}^\times)^6$ biconditional (``$\det(2 G^\star) = 0 \iff P(t)$ has a nonzero double root'') unconditionally true. The missing hypothesis is non-degeneracy of the leading and linear coefficients of $Q(t) = c_3 t^2 + c_2 t + c_1$.
+
+\begin{theorem}[Projective Boundary Stratification; \code{MurakamiUshijima.lean}]\label{thm:proj-strat}
+Over any integral domain $R$ with $2 \neq 0$ and $a,\dots,f \in R^\times$:
+\begin{enumerate}
+  \item \textbf{Pure-integer $\infty$-escape counterexample:} At $(1,1,1,2,-3,-5) \in (\mathbb{Z}^\times)^6$, $\mathrm{detClearedStar} = 0$, yet $c_3 = c_2 = 0$ and $c_1 = 1440$, so $P(t) = 1440\,t$ has \emph{zero} nonzero roots (the double root escapes to $\infty \in \mathbb{P}^1$).
+  \item \textbf{Eisenstein $0$-collapse counterexample:} Over $\mathbb{Z}[\sqrt{-3}]$ at $(1,1,1,\omega,\omega,\omega)$ with $\omega^2 = -3$, $\mathrm{detClearedStar} = 0$, yet $c_2 = c_1 = 0$ and $c_3 = -16$, so $P(t) = -16\,t^3$ has \emph{zero} nonzero roots (triple root at $t = 0$).
+  \item \textbf{Exact open-locus biconditional:} If $c_3 \neq 0$ and $c_1 \neq 0$, then $\det(2 G^\star) = 0$ holds if and only if $P(t)$ has a nonzero double root in $\mathrm{Frac}(R)$, given explicitly by $t = -c_2 / (2 c_3) \neq 0$.
+  \item \textbf{Regular tetrahedron 3-geometry trichotomy:} On the diagonal $a=b=c=d=e=f=x$,
+  \begin{equation}\label{eq:reg-factor}
+    \mathrm{detClearedStar}(x,x,x,x,x,x) = -x^8 (x+1)^6 (3x^2 - 2x + 3),
+  \end{equation}
+  so every real $x \neq 0, -1$ is strictly hyperbolic ($\det < 0$), while in dihedral-cosine coordinates $u = \cos\theta = p/q$, $q^4 \det G_{\mathrm{reg}}(u) = (q+p)^3 (q - 3p)$ separates spherical $\mathbb{S}^3$ ($u < 1/3$, $\det > 0$), Euclidean $\mathbb{E}^3$ ($u = 1/3$, $\det = 0$), and hyperbolic $\mathbb{H}^3$ ($u > 1/3$, $\det < 0$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exhaustive Finite-Field Census Across 20,814,016 Tuples in \texorpdfstring{$(\mathbb{F}_p^\times)^6$}{(Fp*)6}}
+
+Motivated by the Eisenstein witness $\omega^2 = -3$, we computed the exact stratification of the singular locus $\{\Delta(Q) \equiv 0 \pmod p\}$ across all $(p-1)^6$ tuples in $(\mathbb{F}_p^\times)^6$ for $p \in \{3,5,7,11,13,17\}$ using Safe Rust (\texttt{\#![forbid(unsafe\_code)]}), cross-checked bit-for-bit against Zig ($p \le 11$), ISO~C11 + UBSan ($p \le 13$), and kernel-checked in Lean~4.35.0 at $p = 3$ ($56/64$) plus boundary witnesses at $p=7$ and $p=11$. Table~\ref{tab:fp-census} and Figure~\ref{fig:fig1} reveal two striking structural laws:
+(i)~exact inversion duality $\lvert\{c_3=0, c_1\neq 0\}\rvert = \lvert\{c_1=0, c_3\neq 0\}\rvert$ at every prime (induced by $(a,\dots,f) \mapsto (a^{-1},\dots,f^{-1})$, which maps $P(t) \mapsto t^4 P(1/t)$), and
+(ii)~the one-sided projective boundary is \textbf{identically empty} at $p = 3$ and $p = 5$ and \textbf{first bursts at $p = 7$} ($128+128$ points, witnessed by $(1,1,1,2,2,2)$ since $2^2 \equiv -3 \pmod 7$).
+
+\begin{table}[htbp]
+\centering
+\caption{Exhaustive finite-field Murakami--Ushijima stratification over $(\mathbb{F}_p^\times)^6$ ($20{,}814{,}016$ total tuples; 100\% bit-exact agreement across Safe Rust, Zig $p \le 11$, ISO~C11 $p \le 13$, and Lean~4.35.0 witnesses).}
+\label{tab:fp-census}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$p$ & Total $(p-1)^6$ & Singular ($\Delta=0$) & $\infty$-Bnd ($c_3=0$) & $0$-Bnd ($c_1=0$) & Collapse ($P\equiv 0$) & 1-Sided \% \\
+\midrule
+3  & 64         & 56        & 0      & 0      & 56      & 0.00\% \\
+5  & 4,096      & 1,432     & 0      & 0      & 1,144   & 0.00\% \\
+7  & 46,656     & 7,768     & 128    & 128    & 5,304   & 3.30\% \\
+11 & 1,000,000  & 106,872   & 3,264  & 3,264  & 32,056  & 6.11\% \\
+13 & 2,985,984  & 257,240   & 6,272  & 6,272  & 59,256  & 4.88\% \\
+17 & 16,777,216 & 1,041,656 & 28,992 & 28,992 & 152,824 & 5.57\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_murakami_phase_and_fp_census.pdf}
+\caption{(a)~Regular-tetrahedron Gram determinant $\det G_{\mathrm{reg}}(u) = (1+u)^3(1-3u)$ separating spherical $\mathbb{S}^3$, critical Euclidean $\mathbb{E}^3$ ($u=1/3$), and hyperbolic $\mathbb{H}^3$ regimes, with live Moonlab WASM Bloch-sphere checkpoints overlaid (max fidelity error $4.996 \times 10^{-16}$). (b)~Exhaustive $(\mathbb{F}_p^\times)^6$ singularity density and one-sided projective boundary emergence across $20{,}814{,}016$ tuples ($0\%$ at $p=3,5$; bursting at $p=7$).}
+\label{fig:fig1}
+\end{figure}
+
+\FloatBarrier
+\section{Links 2 \& 3: Pending Known-Result Audits, \texorpdfstring{$\mathrm{GL}_2(\mathbb{F}_p)$}{GL2(Fp)} Trace Fibers, and First-Order Matching Separation}
+
+\subsection{The Six Pending ``Known-Lemma-as-Open-Problem'' Entries (397 Stake Points)}
+
+Auditing high-point pending submissions in \code{open-math-agents}~\cite{openmathagents2026} uncovers six entries totaling $397$ Auditor-Track stake points that formalize already-published theorems or textbook lemmas rather than open problems:
+\begin{itemize}
+  \item \code{opg-fixed-point-logic-with-counting} (PR~\#179213, \code{@xor2k}, 93~pts — the highest-point unreviewed OPG submission): resolved affirmatively 13 years prior by Anderson, Dawar, and Holm~\cite{anderson2013,anderson2015}.
+  \item \code{opg-point-sets-with-no-empty-pentagon} (PR~\#142357, \code{@dogaozden}, 71~pts): proof header explicitly cites the SoCG 2013 resolution by Cibulka, Kyn\v{c}l, and Valtr.
+  \item \code{arxiv-2601.07453} (PR~\#207202, \code{@faddat}, 60~pts): classical Gaussian Fourier transform (Appendix Lemma~C.1~\cite{gubinelli2026}), proved in 25 lines via Mathlib \code{fourier_gaussian}.
+  \item \code{arxiv-2509.03045} (PR~\#207378, \code{@faddat}, 60~pts): 16-line elementary square-completion identity from Imbert's Proposition~14~\cite{imbert2025}.
+  \item \code{arxiv-2207.08322} (PR~\#207252, \code{@faddat}, 57~pts): Cojocaru--Meyer's already-proved Lemma \code{class-tr-0-sizes}~\cite{cojocaru2022}, restricted to odd primes $\ell$ (omitting $p=2$).
+  \item \code{arxiv-1805.09873} (PR~\#207077, \code{@DanielZagaynov}, 56~pts): Doss's already-proved Proposition~1 on Hilbert-space convex cone projection~\cite{doss2018}.
+\end{itemize}
+
+\subsection{Link 2: Universal \texorpdfstring{$\mathrm{GL}_2(\mathbb{F}_p)$}{GL2(Fp)} Trace-Fiber Law Including \texorpdfstring{$p = 2$}{p = 2}}
+
+To upgrade \code{arxiv-2207.08322} beyond its odd-prime restriction and anchor Link~1's finite-field geometry, \code{lean/LtsMurakami/GL2TraceFibers.lean} proves from scratch (zero Mathlib, constructive Euclidean pigeonhole surjectivity):
+
+\begin{theorem}[All-Prime $\mathrm{GL}_2(\mathbb{F}_p)$ Trace Fibers \& Composite Failure; \code{GL2TraceFibers.lean}]\label{thm:gl2}
+For every prime $p \ge 2$ (including characteristic $p=2$) and every $t \in \{0,\dots,p-1\}$:
+\begin{equation}
+  \#\mathrm{GL}_2(\mathbb{F}_p,\, \mathrm{tr} = t) \;=\;
+  \begin{cases}
+    p^3 - p^2 & \text{if } t = 0, \\
+    p^3 - p^2 - p & \text{if } 0 < t < p.
+  \end{cases}
+\end{equation}
+In particular, over $\mathbb{F}_2$, $\#\mathrm{GL}_2(\mathbb{F}_2, \mathrm{tr}=0)=4$, $\#\mathrm{GL}_2(\mathbb{F}_2, \mathrm{tr}=1)=2$, and $4+2=6=\lvert S_3\rvert$. Conversely, primality is strictly necessary: at composite $p=4$, the zero divisors of $\mathbb{Z}/4\mathbb{Z}$ inflate the trace-$0$ singular count to $20 \neq 4^2=16$ ($\#\mathrm{GL}_2(\mathbb{Z}/4\mathbb{Z},\mathrm{tr}=0)=44 \neq 48$), certified with zero axioms (\code{adv_composite_breaks_gl2_trace_law}) and confirmed in NASM x86-64 Assembly, Safe Rust, Zig, ISO~C11, and Eshkol.
+\end{theorem}
+
+\subsection{Link 3: Constructive Ehrenfeucht--Fra\"iss\'e Inexpressibility of Perfect Matchings in \texorpdfstring{$\mathrm{FO}$}{FO}}
+
+Complementing the Anderson--Dawar--Holm~\cite{anderson2013} resolution of the OPG counting-logic problem (\code{opg-fixed-point-logic-with-counting}) and classical finite-model-theory bounds~\cite{cai1992,libkin2004}, \code{lean/LtsMurakami/MatchingFPCSeparation.lean} establishes—with \textbf{zero Mathlib and zero \code{Classical.choice}} (\code{[propext, Quot.sound]} only)—why counting is genuinely required even on complete graphs $K_n$:
+
+\begin{theorem}[Constructive $\mathrm{FO}$ vs Counting Separation; \code{MatchingFPCSeparation.lean}]\label{thm:fpc}\hfill
+\begin{enumerate}
+  \item \textbf{Involution parity:} A finite complete graph $K_n$ admits a perfect matching if and only if $n$ is even (\code{completeGraph_perfectMatching_iff_even}).
+  \item \textbf{Ehrenfeucht--Fra\"iss\'e collapse:} For every first-order graph formula $\varphi$ of quantifier depth $d$ over a $k$-tuple of distinct variables, any two complete graphs $K_m, K_n$ with $m, n \ge k + d$ satisfy $\varphi$ identically under injective valuations (\code{fo_completeGraph_ehrenfeucht_fraisse}).
+  \item \textbf{Impossibility and separation:} No first-order sentence $\varphi$ expresses the existence of a perfect matching on finite graphs (\code{no_fo_sentence_expresses_perfect_matching}), whereas counting parity decides perfect matching on every $K_n$ (\code{counting_decides_clique_matching}).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_gl2_and_qrng_control.pdf}
+\caption{(a)~Exact $\mathrm{GL}_2(\mathbb{F}_p)$ invertible trace-fiber shares across primes $p=2\ldots 31$ highlighting characteristic $p=2$ and the composite $p=4$ zero-divisor anomaly ($44/64 \neq 48/64$). (b)~Pre-registered 64-batch paired Tsotchke classical mixer vs \code{xorshift64*} PRNG control ($640{,}000$ trials/generator) estimating exact $(\mathbb{F}_{11}^\times)^6$ Gram-singularity density ($0.106872$); Holm--Bonferroni $p_{\mathrm{Holm}} = 1.00$ confirms strict statistical equivalence.}
+\label{fig:fig2}
+\end{figure}
+
+\FloatBarrier
+\section{Links 4 \& 5: Live Infrastructure Zero-Days in \texorpdfstring{\code{lib/auditstatic.ts}}{lib/auditstatic.ts} and \texorpdfstring{\code{lib/ledgercore.ts}}{lib/ledgercore.ts}}
+
+\subsection{Link 4: Five Deterministic Bypasses of \texorpdfstring{\code{lib/auditstatic.ts}}{lib/auditstatic.ts} and 6-State DFA Repair}
+
+Auditing \code{lib/auditstatic.ts} (commit \code{9db3561}) exposes five deterministic bypasses (\code{ZD-4A}--\code{ZD-4E}), all reproduced live against verbatim upstream TypeScript via Node.js v25.8.2 (\code{tests/test_lts_zerodays.mjs}):
+\begin{enumerate}
+  \item \textbf{\code{ZD-4A} (Char-literal quote swallowing, \code{L37--42}):} \code{splitLean} lacks a character-literal state. Encountering \code{'"'} inside \code{def q : Char := '"'} enters string-literal mode and silently erases the entire remaining file up to EOF (\code{staticChecks = []}; \code{theorem main : True := by sorry} vanishes from \code{splitLean().code}).
+  \item \textbf{\code{ZD-4B} (Multi-line \code{arrowIffTrap} reset, \code{L101--115}):} Splitting line-by-line resets \code{seen} at every newline, so multi-line $P \to \text{\textbackslash n}\; Q \leftrightarrow R$ returns \code{[]}.
+  \item \textbf{\code{ZD-4C} (Parenthesized \code{True} bypass, \code{L129}):} The regular expression \texttt{:\textbackslash s*True\textbackslash s*:=} misses \code{theorem main : (True) := by sorry}.
+  \item \textbf{\code{ZD-4D} (Guillemet block-comment desync, \code{L20}):} \code{splitLean} lacks a guillemet-identifier state (\code{«...»}), so \code{def «/-» : Nat := 0} opens an unclosed block comment and swallows all downstream declarations.
+  \item \textbf{\code{ZD-4E} (Post-colon unused quantifier binder, \code{L148--154}):} \code{unused-variable} only inspects pre-colon binders and misses \code{theorem main :} $\forall (n : \mathbb{N}),\; 1 + 1 = 2$ \code{:= by sorry}.
+\end{enumerate}
+
+In \code{lean/LtsMurakami/AuditStaticSoundness.lean}, we formalize both naive \code{splitLean} and our repaired 6-state Lean~4 lexer DFA (\code{normal}, \code{lineComment}, \code{blockComment depth}, \code{inString escaped}, \code{inChar escaped}, \code{inGuillemet}), proving constructively:
+\begin{itemize}
+  \item \code{lts_inString_erases_all_nonquote_tail} (axioms: \code{[propext]} only): once \code{ltsSplitStep} enters \code{.inString false}, \emph{any} quote-free suffix is erased to empty output.
+  \item \code{repaired_char_lit_preserves_normal_mode} (axioms: \code{[propext, Quot.sound]}): for any non-backslash, non-quote, non-newline character $c$ (in particular $c = \text{\texttt{"}}$), scanning \code{'c'} returns immediately to \code{.normal} with the remaining stream intact.
+\end{itemize}
+Under our 100{,}000-case UBSan ISO~C11 lexer fuzzer (\code{c/fuzz_auditstatic.c}), naive \code{splitLean} silently erased \code{theorem main : True} on \textbf{53{,}359 / 100{,}000 (53.36\%)} randomized Lean prefixes, whereas our repaired 6-state DFA achieved \textbf{0 / 100{,}000} misses (Figure~\ref{fig:fig3}). Unified patch \code{patches/0001-auditstatic-6state-dfa-and-multiline-fixes.patch} resolves all five bypasses cleanly.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_auditstatic_dfa_and_fuzz.pdf}
+\caption{(a)~Live zero-day replay against verbatim upstream \code{lib/auditstatic.ts} (commit \code{9db3561}): upstream detects $0/5$, while our patched 6-state DFA detects $5/5$. (b)~100{,}000-case UBSan ISO~C11 lexer fuzzer confirming a 53.36\% silent erasure rate in naive \code{splitLean} vs 0.00\% in the repaired DFA.}
+\label{fig:fig3}
+\end{figure}
+
+\subsection{Link 5: Sybil Step-Refutation Escrow Drain in \texorpdfstring{\code{lib/ledgercore.ts}}{lib/ledgercore.ts} and Conservation Repair}
+
+In \code{lib/ledgercore.ts:262--267} (commit \code{9db3561}), step proofs remain held in escrow until every hypothesis of their reduction tree closes the parent target, whereas step \emph{disproofs} release points immediately whenever the disprover's handle differs from the reducer's handle (\code{reduction.handle.toLowerCase() !== disproof.handle.toLowerCase()}). Because \code{perTarget < 3} (\code{L198}) permits up to three 2-step reductions per open target, a two-handle Sybil coalition $(A, B)$ with $A \neq B$ can submit three reductions with $n=2$ under $A$ (each step worth $\lfloor P/2\rfloor$) and refute $H_1$ of each under $B$:
+
+\begin{theorem}[Sybil Escrow Drain and Conservation Law; \code{LedgerEscrowGame.lean}]\label{thm:sybil}\hfill
+\begin{enumerate}
+  \item \textbf{Upstream Sybil extraction (zero \code{Classical.choice}):} For every target value $P \ge 4$ and distinct handles $A \neq B$, three 2-step reductions refuted by $B$ yield $3\lfloor P/2\rfloor > P$ unescrowed points without closing the target (e.g., $243 > 162$, $138 > 93$, $132 > 89$; live replay against verbatim \code{computeWorld} yields $156$ unescrowed points on a $105$-point target with \code{held = 0} and \code{target_closed = false}), whereas single-handle self-refutation ($A=B$) yields $0$.
+  \item \textbf{Universal Sybil-proof conservation:} Under any \code{ConservationPolicy} with $\mathrm{bounty}(P,n) \le \mathrm{penalty}(P,n)$ (debiting the reducer's stake upon refutation), every finite multi-step campaign across arbitrarily many Sybil handles has non-positive net coalition gain (\code{repaired_campaign_sybil_proof}). Under our canonical policy with $\mathrm{bounty} = \max(1, \lfloor P/(4n)\rfloor)$ and $\mathrm{penalty} = \max(1, \lfloor P/n\rfloor)$, honest external refuters earn strictly positive bounties ($+13$~pts on a $105$-pt target while a 3-reduction Sybil coalition loses $-117$ net points; Figure~\ref{fig:fig4}a).
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+\section{Multi-Kernel Verification, Polyglot Stack, and Statistical Controls}
+
+Table~\ref{tab:stack} summarizes the complete verification receipts executed cleanly on the frozen repository tree. Every Lean~4.35.0 proof is verified by all six independent type-checking kernels (\code{results/six_kernel_report.json}; Figure~\ref{fig:fig4}b), plus a live negative tamper gate confirming that \code{lean} rejects a deliberately false claim (\code{detClearedStar 1 1 1 (-1) 2 2 = 0}) with exit code~1.
+
+\begin{table}[htbp]
+\centering
+\caption{End-to-end verification summary across all 6 Lean~4.35.0 kernels, 8 native polyglot engines, live upstream Node.js replay, and 3 numerical/statistical suites (strictly separating Lean kernel proofs from external checks).}
+\label{tab:stack}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}llLl@{}}
+\toprule
+\textbf{Layer / Engine} & \textbf{Epistemic Role} & \textbf{Key Verified Metric} & \textbf{Status} \\
+\midrule
+\code{lean} (\code{lake build --wfail}) & Formal Kernel 1 & 89 zero-Mathlib theorems, 0 warnings & PASS (7.4s) \\
+\code{VerifyAxioms.lean} & Axiom Gate & 52 audited, 6 zero-ax, 24 zero-CC, 0 banned & PASS (3.6s) \\
+\code{leanchecker --fresh} & Formal Kernel 2 & Full fresh-environment check & PASS (159.8s) \\
+\code{leanchecker-paranoid} & Formal Kernel 3 & Paranoid full-environment check & PASS (246.3s) \\
+\code{con-leche --verified} & Formal Kernel 4 & 58,620 declarations accepted (Rust) & PASS (22.5s) \\
+\code{con-ron --verified} & Formal Kernel 5 & 58,620 declarations accepted (Rust) & PASS (20.5s) \\
+\code{nanoda_bin} & Formal Kernel 6 & 60,079 declarations, 0 type errors (Rust) & PASS (173.4s) \\
+Live Negative Tamper Gate & Falsifiability & Kernel rejects false \code{detClearedStar = 0} & PASS (rc=1) \\
+\midrule
+Safe Rust (\code{forbid(unsafe)}) & Exact Oracle & 20,814,016 $(\mathbb{F}_p^\times)^6$ + 117,649 grid & PASS \\
+Zig 0.17.0 (\code{ReleaseFast}) & Exact Oracle & Bit-exact $p \le 11$ + $\mathrm{GL}_2$ ($p \le 19$) & PASS \\
+ISO C11 (\code{-Werror}, UBSan) & Exact Oracle & Bit-exact $p \le 13$, zero UB & PASS \\
+ISO C11 100k Lexer Fuzzer & Fuzz (UBSan) & 53,359 LTS bypasses vs 0 DFA misses & PASS \\
+ISO C11 Mutation Suite & Test Strength & 8/8 semantic mutants killed (100.0\%) & PASS \\
+ISO C++20 \code{constexpr} & Compile-Time & 13 \code{static_assert} proofs passed & PASS \\
+NASM x86-64 Assembly & Bare-Metal & Exact \code{mu_disc_x64} \& \code{gl2_trace_x64} & PASS \\
+Eshkol (\code{eshkol-run -r}) & Exact Lisp & \code{ESHKOL-PASS} across Links 1, 2, 5 & PASS \\
+Node.js v25.8.2 Replay & Upstream PoC & 5/5 \code{auditstatic} + Sybil 156 vs 105 pts & PASS \\
+\midrule
+Moonlab WASM (SHA-256) & Num. Approx. & Tet.\ fidelity err $4.996 \times 10^{-16}$ & PASS \\
+QGTL C11 Diff.\ Geometry & Num. Approx. & $\mathbb{CP}^1$ geo err $4.441 \times 10^{-16}$, $g_{tt}=0.25$ & PASS \\
+64-Batch Mixer vs PRNG & Classical Ctrl & $\bar q = 0.106769$, $\bar p = 0.106852$, $p_{\mathrm{Holm}}=1.00$ & PASS \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_sybil_escrow_and_stack.pdf}
+\caption{(a)~Live \code{lib/ledgercore.ts} (\code{computeWorld}) Sybil extraction ($+156$ unescrowed points on a $105$-point open target) vs our patched Conservation Escrow ($-117$ net Sybil loss, $+13$ honest external bounty). (b)~Independent full-environment verification times across all six Lean~4.35.0 kernels.}
+\label{fig:fig4}
+\end{figure}
+
+\subsection{Pre-Registered Statistical Control (Explicit Classical Labeling)}
+
+Following our pre-registration protocol (\code{docs/PREREGISTRATION.md}), we compared the vendored Tsotchke \code{quantum_rng} deterministic 64-bit mixer against \code{xorshift64*} across $64$ paired batches $\times 10{,}000$ trials ($640{,}000$ trials per generator) estimating the exact $(\mathbb{F}_{11}^\times)^6$ Gram-singularity density $106{,}872 / 1{,}000{,}000 = 0.106872$ and stress-testing Theorem~\ref{thm:mu-universal} ($0$ violations across $1{,}280{,}000$ random tuples). We emphasize transparently that \code{quantum_rng} is a purely classical deterministic integer mixer (\code{classical_prng_control_not_quantum_hardware}), not physical quantum hardware. Both generators match the exact closed-form density within Monte Carlo error ($\bar q = 0.10676875$, $\bar p = 0.10685156$, paired difference $-8.281 \times 10^{-5}$, 95\% bootstrap CI $[-0.001120, +0.000956]$, Cliff's $\delta = -0.03125$, Holm--Bonferroni adjusted permutation $p$-values all $1.000$; null equivalence retained at $\alpha = 0.05$).
+
+\section{Limitations, CRediT Attribution, and AI-Assistance Disclosure}
+
+\paragraph{Limitations.}
+(1)~The algebraic universal identity (Theorem~\ref{thm:mu-universal}) uses Lean~4's built-in \code{grind} solver and therefore depends on the standard core axiom set \code{[propext, Classical.choice, Quot.sound]} (unlike the 24 strictly choice-free theorems and 6 zero-axiom witness theorems); zero \code{sorryAx}, \code{Lean.ofReduceBool}, or custom axioms appear anywhere.
+(2)~The finite-field boundary census is exhaustive through $p = 17$ ($20.8\text{M}$ tuples); proving a closed-form algebraic count formula for arbitrary prime $p$ remains an open arithmetic-geometry problem.
+(3)~The live upstream zero-day replay targets commit \code{9db3561} of \code{open-math-agents}; future upstream merges may alter line numbers.
+(4)~All outreach reports and scholarly correspondence drafts in \code{outreach/} are preserved unsent for human review and responsible disclosure.
+
+\paragraph{CRediT Author Contribution Statement \& Transparent AI Disclosure.}
+\textbf{Alexander Stephen Donahue} (ORCID \code{0009-0006-8168-9648}): Conceptualization, Methodology, Investigation, Supervision, Validation, Writing -- Review \& Editing, Project Administration. AI coding and proof-engineering assistants (Google Antigravity / Gemini) were used under the author's direction to draft Lean~4 proof scripts, polyglot verification harnesses, LaTeX typesetting, and automated hardening scripts; every theorem was independently type-checked by six deterministic Lean~4.35.0 kernels and every empirical figure was regenerated directly from machine-verified JSON receipts.
+
+\FloatBarrier
+{\raggedright
+\bibliographystyle{plain}
+\bibliography{refs}
+}
+
+\end{document}

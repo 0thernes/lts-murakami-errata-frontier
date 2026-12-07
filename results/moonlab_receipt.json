@@ -1,0 +1,39 @@
+{
+  "engine": "tsotchke_moonlab_wasm",
+  "epistemic_label": "numerical_approximation_outside_lean_trust_base",
+  "status": "PASS",
+  "pinned_sha256": {
+    "moonlab.js": "40d9ba95c0de395c43dbeaf4ee88e44f48abd4020d0cbe0bbd42aff9074e528a",
+    "moonlab.wasm": "96eadbd927e77dbb6d2d6155c43f6440a8030a226b91c5b17d90ff890cfd0950"
+  },
+  "regular_tetrahedron_max_fidelity_err": 4.996003610813204e-16,
+  "regular_tetrahedron_offdiag_fidelity_mean": 0.333333333333333,
+  "murakami_phase_trichotomy_checks": [
+    {
+      "regime": "hyperbolic_H3",
+      "u_target": 0.5,
+      "u_moonlab": 0.5,
+      "det_G_reg": -1.687499999999997,
+      "sign": -1
+    },
+    {
+      "regime": "euclidean_E3_critical",
+      "u_target": 0.333333333333,
+      "u_moonlab": 0.333333333333333,
+      "det_G_reg": 1e-15,
+      "sign": 0
+    },
+    {
+      "regime": "spherical_S3",
+      "u_target": 0.25,
+      "u_moonlab": 0.25,
+      "det_G_reg": 0.488281249999999,
+      "sign": 1
+    }
+  ],
+  "ghz4_matching_bipartition_purities": [
+    0.5,
+    0.5,
+    0.5
+  ]
+}

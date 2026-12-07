@@ -1,0 +1,124 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "kernels": {
+    "lean_reference_wfail": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 7.427
+    },
+    "leanchecker_fresh": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 159.763,
+      "stderr": ""
+    },
+    "leanchecker_paranoid_fresh": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 246.324,
+      "stderr": ""
+    },
+    "con_leche_verified": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 22.543,
+      "stdout": "con-leche: accepted 58620 declarations (--verified)",
+      "stderr": ""
+    },
+    "con_ron_verified": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 20.457,
+      "stdout": "con-ron: accepted 58620 declarations (--verified)",
+      "stderr": ""
+    },
+    "nanoda_bin": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 173.443,
+      "stdout": "Checked 60079 declarations with no typechecker errors, 1 pretty printer errors: [\n    \"Unable to print axioms\",\n]",
+      "stderr": ""
+    }
+  },
+  "gates": {
+    "static_forbidden_token_scan": {
+      "pass": true,
+      "scanned_files": [
+        "LtsMurakami/AdversarialTests.lean",
+        "LtsMurakami/AuditStaticSoundness.lean",
+        "LtsMurakami/GL2TraceFibers.lean",
+        "LtsMurakami/LedgerEscrowGame.lean",
+        "LtsMurakami/MatchingFPCSeparation.lean",
+        "LtsMurakami/MurakamiUshijima.lean",
+        "LtsMurakami/NonVacuity.lean",
+        "LtsMurakami.lean",
+        "PalomarSolution.lean",
+        "Solution.lean"
+      ],
+      "hits": []
+    },
+    "verify_axioms": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 3.562,
+      "audited_theorems": 52,
+      "zero_axiom_theorems": 6,
+      "zero_classical_choice_theorems": 24,
+      "enforced_zero_cc_count": 14,
+      "banned_hits": []
+    },
+    "statement_fidelity": {
+      "pass": true,
+      "palomar_match": true,
+      "palomar_count": 5,
+      "palomar_theorems": [
+        "main_link1_murakami_ushijima",
+        "main_link2_gl2_trace_fibers",
+        "main_link3_matching_fpc",
+        "main_link4_auditstatic_soundness",
+        "main_link5_ledger_escrow_game"
+      ],
+      "challenge_match": true,
+      "challenge_count": 5,
+      "challenge_theorems": [
+        "target_link1_murakami_ushijima_master",
+        "target_link2_gl2_trace_and_finite_field_bridge",
+        "target_link3_matching_fpc_separation",
+        "target_link4_auditstatic_zerodays_and_repair",
+        "target_link5_ledger_sybil_drain_and_conservation"
+      ]
+    },
+    "leanexport": {
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 35.203,
+      "bytes": 351943702,
+      "sha256": "f4162457e9a9ea73d13a4b7618d8baf00df55ca7255dc8ba25e3bf20ea8e7f9f",
+      "stderr": "",
+      "cleaned_large_export": true
+    },
+    "live_negative_tamper": {
+      "pass": true,
+      "rejected_rc": 1,
+      "elapsed_s": 2.556,
+      "diagnostic": "Z:\\[Vibe Coded (AI)]\\ANTIGRAVITY\\FUCK LTS WE RIDE OR DIE BRO\\lts-murakami-errata-frontier\\lean\\tmptf4b2bfb.lean:3:76: error: Tactic `decide` proved that the proposition\n  detClearedStar 1 1 1 (-1) 2 2 = 0\nis false"
+    }
+  },
+  "stats": {
+    "total_zero_mathlib_theorems": 89,
+    "by_file": {
+      "LtsMurakami/AdversarialTests.lean": 6,
+      "LtsMurakami/AuditStaticSoundness.lean": 7,
+      "LtsMurakami/GL2TraceFibers.lean": 24,
+      "LtsMurakami/LedgerEscrowGame.lean": 7,
+      "LtsMurakami/MatchingFPCSeparation.lean": 13,
+      "LtsMurakami/MurakamiUshijima.lean": 16,
+      "LtsMurakami/NonVacuity.lean": 6,
+      "LtsMurakami.lean": 0,
+      "PalomarSolution.lean": 5,
+      "Solution.lean": 5
+    },
+    "six_kernels_all_pass": true
+  },
+  "overall_pass": true
+}

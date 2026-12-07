@@ -1,0 +1,396 @@
+{
+  "engines": {
+    "safe_rust": {
+      "build_s": 1.65,
+      "run_s": 40.81,
+      "result": {
+        "engine": "safe_rust_forbid_unsafe",
+        "status": "PASS",
+        "murakami_identity_grid_checked": 117649,
+        "murakami_identity_mismatches": 0,
+        "mo326021_impeachment": {
+          "det_lts": 0,
+          "det_star": -64,
+          "mu_disc": -64
+        },
+        "projective_boundary_int": {
+          "c3": 0,
+          "c2": 0,
+          "c1": 1440,
+          "det_star": 0
+        },
+        "fp_censuses": [
+          {
+            "p": 3,
+            "total": 64,
+            "singular": 56,
+            "boundary_inf": 0,
+            "boundary_zero": 0,
+            "boundary_both": 56
+          },
+          {
+            "p": 5,
+            "total": 4096,
+            "singular": 1432,
+            "boundary_inf": 0,
+            "boundary_zero": 0,
+            "boundary_both": 1144
+          },
+          {
+            "p": 7,
+            "total": 46656,
+            "singular": 7768,
+            "boundary_inf": 128,
+            "boundary_zero": 128,
+            "boundary_both": 5304
+          },
+          {
+            "p": 11,
+            "total": 1000000,
+            "singular": 106872,
+            "boundary_inf": 3264,
+            "boundary_zero": 3264,
+            "boundary_both": 32056
+          },
+          {
+            "p": 13,
+            "total": 2985984,
+            "singular": 257240,
+            "boundary_inf": 6272,
+            "boundary_zero": 6272,
+            "boundary_both": 59256
+          },
+          {
+            "p": 17,
+            "total": 16777216,
+            "singular": 1041656,
+            "boundary_inf": 28992,
+            "boundary_zero": 28992,
+            "boundary_both": 152824
+          }
+        ],
+        "gl2_primes_2_to_31_all_exact": true,
+        "gl2_composite_p4_sing_tr0": 20,
+        "lexer_zerodays": {
+          "lts_hides_char": true,
+          "repaired_catches_char": true,
+          "lts_hides_guillemet": true,
+          "repaired_catches_guillemet": true
+        },
+        "sybil_drains": {
+          "p162": 243,
+          "p93": 138,
+          "p89": 132
+        }
+      }
+    },
+    "zig": {
+      "test_s": 0.866,
+      "run_s": 0.38,
+      "result": {
+        "engine": "zig_releasefast",
+        "status": "PASS",
+        "mo326021_impeachment": {
+          "det_lts": 0,
+          "det_star": -64,
+          "mu_disc": -64
+        },
+        "projective_boundary_int": {
+          "c3": 0,
+          "c2": 0,
+          "c1": 1440,
+          "det_star": 0
+        },
+        "fp_censuses": [
+          {
+            "p": 3,
+            "total": 64,
+            "singular": 56,
+            "boundary_inf": 0,
+            "boundary_zero": 0,
+            "boundary_both": 56
+          },
+          {
+            "p": 5,
+            "total": 4096,
+            "singular": 1432,
+            "boundary_inf": 0,
+            "boundary_zero": 0,
+            "boundary_both": 1144
+          },
+          {
+            "p": 7,
+            "total": 46656,
+            "singular": 7768,
+            "boundary_inf": 128,
+            "boundary_zero": 128,
+            "boundary_both": 5304
+          },
+          {
+            "p": 11,
+            "total": 1000000,
+            "singular": 106872,
+            "boundary_inf": 3264,
+            "boundary_zero": 3264,
+            "boundary_both": 32056
+          }
+        ],
+        "gl2_primes_2_to_19_all_exact": true,
+        "sybil_drains": {
+          "p162": 243,
+          "p93": 138,
+          "p89": 132
+        }
+      }
+    },
+    "iso_c11_ubsan": {
+      "build_s": 0.705,
+      "run_s": 13.709,
+      "result": {
+        "engine": "iso_c11_ubsan",
+        "status": "PASS",
+        "murakami_identity_grid_checked": 15625,
+        "mo326021_impeachment": {
+          "det_lts": 0,
+          "det_star": -64,
+          "mu_disc": -64
+        },
+        "projective_boundary_int": {
+          "c3": 0,
+          "c2": 0,
+          "c1": 1440,
+          "det_star": 0
+        },
+        "fp_censuses": [
+          {
+            "p": 3,
+            "total": 64,
+            "singular": 56,
+            "boundary_inf": 0,
+            "boundary_zero": 0,
+            "boundary_both": 56
+          },
+          {
+            "p": 5,
+            "total": 4096,
+            "singular": 1432,
+            "boundary_inf": 0,
+            "boundary_zero": 0,
+            "boundary_both": 1144
+          },
+          {
+            "p": 7,
+            "total": 46656,
+            "singular": 7768,
+            "boundary_inf": 128,
+            "boundary_zero": 128,
+            "boundary_both": 5304
+          },
+          {
+            "p": 11,
+            "total": 1000000,
+            "singular": 106872,
+            "boundary_inf": 3264,
+            "boundary_zero": 3264,
+            "boundary_both": 32056
+          },
+          {
+            "p": 13,
+            "total": 2985984,
+            "singular": 257240,
+            "boundary_inf": 6272,
+            "boundary_zero": 6272,
+            "boundary_both": 59256
+          }
+        ],
+        "gl2_primes_2_to_19_all_exact": true,
+        "sybil_drains": {
+          "p162": 243,
+          "p93": 138,
+          "p89": 132
+        }
+      }
+    },
+    "c11_dfa_fuzzer_100k": {
+      "build_s": 0.534,
+      "run_s": 1.114,
+      "result": {
+        "engine": "c11_auditstatic_dfa_fuzzer_ubsan",
+        "status": "PASS",
+        "cases": 100000,
+        "lts_naive_bypasses": 53359,
+        "repaired_dfa_misses": 0
+      }
+    },
+    "c11_mutation_suite": {
+      "run_s": 89.749,
+      "result": {
+        "engine": "c11_mutation_suite",
+        "status": "PASS",
+        "total_mutants": 8,
+        "killed": 8,
+        "kill_rate_pct": 100.0,
+        "details": [
+          {
+            "mutant": "M1_swap_star_to_lts",
+            "killed": true,
+            "reason": "assertion_fail_rc_1"
+          },
+          {
+            "mutant": "M2_corrupt_disc_factor",
+            "killed": true,
+            "reason": "assertion_fail_rc_1"
+          },
+          {
+            "mutant": "M3_corrupt_c2_sign",
+            "killed": true,
+            "reason": "assertion_fail_rc_1"
+          },
+          {
+            "mutant": "M4_corrupt_gram_t1",
+            "killed": true,
+            "reason": "assertion_fail_rc_1"
+          },
+          {
+            "mutant": "M5_corrupt_gl2_formula",
+            "killed": true,
+            "reason": "assertion_fail_rc_3"
+          },
+          {
+            "mutant": "M6_corrupt_s4_const",
+            "killed": true,
+            "reason": "assertion_fail_rc_1"
+          },
+          {
+            "mutant": "M7_corrupt_t5_coeff",
+            "killed": true,
+            "reason": "assertion_fail_rc_1"
+          },
+          {
+            "mutant": "M8_corrupt_fp_disc_zero",
+            "killed": true,
+            "reason": "differential_output_mismatch"
+          }
+        ]
+      }
+    },
+    "iso_cpp20_constexpr": {
+      "build_s": 0.99,
+      "run_s": 45.684,
+      "result": {
+        "engine": "iso_cpp20_constexpr_static_assert",
+        "status": "PASS",
+        "compile_time_static_asserts_passed": 13,
+        "mo326021_impeachment": {
+          "det_lts": 0,
+          "det_star": -64,
+          "mu_disc": -64
+        },
+        "projective_boundary_int": {
+          "c3": 0,
+          "c2": 0,
+          "c1": 1440,
+          "det_star": 0
+        },
+        "gl2_constexpr_verified_primes": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "sybil_drains": {
+          "p162": 243,
+          "p93": 138,
+          "p89": 132
+        }
+      }
+    },
+    "nasm_x86_64_asm": {
+      "assemble_s": 0.056,
+      "link_s": 1.269,
+      "run_s": 0.224,
+      "result": {
+        "engine": "nasm_x86_64_win64_asm",
+        "status": "PASS",
+        "mu_disc_x64_impeachment": -64,
+        "mu_disc_x64_projective_boundary": 0,
+        "mu_disc_x64_regular_x2": -2052864,
+        "gl2_x64_p2_tr0": 4,
+        "gl2_x64_p2_tr1": 2,
+        "gl2_x64_p13_tr0": 2028,
+        "gl2_x64_p13_tr1": 2015,
+        "gl2_x64_composite_p4_tr0": 44
+      }
+    },
+    "eshkol": {
+      "run_s": 0.251,
+      "status": "PASS",
+      "stdout_lines": [
+        "ESHKOL exact algebraic verification for lts-murakami-errata-frontier (outside Lean trust base)",
+        "ESHKOL mo326021_impeachment 1",
+        "ESHKOL projective_boundary_int 1",
+        "ESHKOL regular_tetrahedron_x2 1",
+        "ESHKOL gl2_primes_and_composite_p4 1",
+        "ESHKOL sybil_escrow_drains 1",
+        "ESHKOL-PASS"
+      ]
+    }
+  },
+  "differential_agreement": {
+    "all_engines_bit_exact_match": true,
+    "engines_count": 8,
+    "total_exhaustive_fp_tuples_rust": 20814016,
+    "murakami_identity_grid_rust": 117649,
+    "fp_summary_table": [
+      {
+        "p": 3,
+        "total": 64,
+        "singular": 56,
+        "boundary_inf": 0,
+        "boundary_zero": 0,
+        "boundary_both": 56
+      },
+      {
+        "p": 5,
+        "total": 4096,
+        "singular": 1432,
+        "boundary_inf": 0,
+        "boundary_zero": 0,
+        "boundary_both": 1144
+      },
+      {
+        "p": 7,
+        "total": 46656,
+        "singular": 7768,
+        "boundary_inf": 128,
+        "boundary_zero": 128,
+        "boundary_both": 5304
+      },
+      {
+        "p": 11,
+        "total": 1000000,
+        "singular": 106872,
+        "boundary_inf": 3264,
+        "boundary_zero": 3264,
+        "boundary_both": 32056
+      },
+      {
+        "p": 13,
+        "total": 2985984,
+        "singular": 257240,
+        "boundary_inf": 6272,
+        "boundary_zero": 6272,
+        "boundary_both": 59256
+      },
+      {
+        "p": 17,
+        "total": 16777216,
+        "singular": 1041656,
+        "boundary_inf": 28992,
+        "boundary_zero": 28992,
+        "boundary_both": 152824
+      }
+    ]
+  },
+  "overall_pass": true
+}
