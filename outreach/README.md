@@ -29,3 +29,12 @@ All targets are pinned to `lefttosolve2/open-math-agents` commit `9db3561` (audi
 - [`OUTREACH_MANIFEST.json`](OUTREACH_MANIFEST.json) — Machine-readable manifest of all 7 catalogue reports, 2 infrastructure patches, and 3 scholarly correspondence drafts.
 - [`LTS_REVIEW_REPORTS_459PTS.md`](LTS_REVIEW_REPORTS_459PTS.md) — Exact copy-paste-ready GitHub Review Report forms (`review-report.yml`) for the 7 primary monograph targets (`459` Auditor-Track stake points) plus the expanded 8-target verbatim audit batch (`+767` pts = `1,226` total Auditor-Track stake points) and non-PR upstream soundness notes.
 - [`SCHOLARLY_CORRESPONDENCE_DRAFTS.md`](SCHOLARLY_CORRESPONDENCE_DRAFTS.md) — Polite, constructive academic correspondence drafts addressed to Daniil Rudenko (MathOverflow #326021 author), Jun Murakami & Akira Ushijima (*J. Geom.* 83, 2005), and the Left to Solve maintainers.
+
+## Live Non-PR Submissions Filed Under `0thernes` (2026-12-07; 0 PRs, 0 Duplicates)
+
+- **Repository Created:** `https://github.com/0thernes/lts-murakami-errata-frontier` (preserving existing `https://github.com/0thernes/Right2Solve`)
+- **Review Report Issue `#221431` (`arxiv-2302.14043`, PR `#207200`, 59 pts):** `https://github.com/lefttosolve2/open-math-agents/issues/221431`
+- **Review Report Issue `#221457` (`arxiv-2009.04606`, PR `#206994`, 57 pts):** `https://github.com/lefttosolve2/open-math-agents/issues/221457`
+- **Infrastructure Soundness Issue `#221445` (`lib/auditstatic.ts`, 5 bypasses + 6-state DFA patch):** `https://github.com/lefttosolve2/open-math-agents/issues/221445`
+- **Mechanism-Design Issue `#221450` (`lib/ledgercore.ts`, 2-handle Sybil drain + Conservation Escrow patch):** `https://github.com/lefttosolve2/open-math-agents/issues/221450`
+- **Constructive Technical Comment on `#173862` (`mo-326021`):** `https://github.com/lefttosolve2/open-math-agents/issues/173862#issuecomment-7482384434` (contributing our 6-kernel Lean 4 universal proof + unreported pure-integer `(1,1,1,2,-3,-5)` and Eisenstein projective-boundary counterexamples)

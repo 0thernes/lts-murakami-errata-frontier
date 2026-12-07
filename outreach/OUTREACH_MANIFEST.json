@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0.0",
-  "status": "UNSENT_DRAFTS_ONLY",
+  "schema_version": "1.1.0",
+  "status": "LIVE_NON_PR_ISSUES_FILED_AND_DRAFTS_RECORDED",
   "author": {
     "name": "Alexander Stephen Donahue",
     "orcid": "0009-0006-8168-9648",
@@ -97,7 +97,8 @@
       "r7_class": "bug",
       "patch_path": "patches/0001-auditstatic-6state-dfa-and-multiline-fixes.patch",
       "live_poc": "tests/test_lts_zerodays.mjs",
-      "lean_module": "lean/LtsMurakami/AuditStaticSoundness.lean"
+      "lean_module": "lean/LtsMurakami/AuditStaticSoundness.lean",
+      "filed_issue_url": "https://github.com/lefttosolve2/open-math-agents/issues/221445"
     },
     {
       "id": "LTS-ZD-5A",
@@ -105,7 +106,75 @@
       "r7_class": "blindspot",
       "patch_path": "patches/0002-ledgercore-sybil-conservation-escrow.patch",
       "live_poc": "tests/test_lts_zerodays.mjs",
-      "lean_module": "lean/LtsMurakami/LedgerEscrowGame.lean"
+      "lean_module": "lean/LtsMurakami/LedgerEscrowGame.lean",
+      "filed_issue_url": "https://github.com/lefttosolve2/open-math-agents/issues/221450"
     }
-  ]
+  ],
+  "live_github_submissions_under_0thernes": {
+    "date": "2026-12-07",
+    "pull_requests_opened": 0,
+    "duplicates_filed": 0,
+    "github_repo_created": "https://github.com/0thernes/lts-murakami-errata-frontier",
+    "existing_umbrella_repo_preserved": "https://github.com/0thernes/Right2Solve",
+    "review_report_issues": [
+      {
+        "problem_id": "arxiv-2302.14043",
+        "pr_number": 207200,
+        "stake_points": 59,
+        "issue_url": "https://github.com/lefttosolve2/open-math-agents/issues/221431",
+        "finding": "already_settled_elsewhere (Choudhury, Gorbunov & Loizou Lemma E.1, Lemma E.3, Prop. B.6)"
+      },
+      {
+        "problem_id": "arxiv-2009.04606",
+        "pr_number": 206994,
+        "stake_points": 57,
+        "issue_url": "https://github.com/lefttosolve2/open-math-agents/issues/221457",
+        "finding": "already_settled_elsewhere (Coregliano Proposition 8.1)"
+      }
+    ],
+    "infrastructure_soundness_issues": [
+      {
+        "subsystem": "lib/auditstatic.ts",
+        "issue_url": "https://github.com/lefttosolve2/open-math-agents/issues/221445",
+        "finding": "5 deterministic static-audit bypasses + 53.36% UBSan C11 fuzz erasure -> 0.00% 6-state DFA patch"
+      },
+      {
+        "subsystem": "lib/ledgercore.ts",
+        "issue_url": "https://github.com/lefttosolve2/open-math-agents/issues/221450",
+        "finding": "2-handle Sybil step-refutation drain (156 unescrowed pts on 105-pt target) -> Conservation Escrow patch"
+      }
+    ],
+    "technical_comments": [
+      {
+        "problem_id": "mo-326021",
+        "parent_issue_url": "https://github.com/lefttosolve2/open-math-agents/issues/173862",
+        "comment_url": "https://github.com/lefttosolve2/open-math-agents/issues/173862#issuecomment-7482384434",
+        "contribution": "6-kernel zero-Mathlib Lean 4.35.0 verification of universal identity plus unreported pure-integer (1,1,1,2,-3,-5) and Eisenstein projective-boundary counterexamples"
+      }
+    ],
+    "existing_issues_confirmed_and_not_duplicated": {
+      "mo-326021": "https://github.com/lefttosolve2/open-math-agents/issues/173862",
+      "opg-fixed-point-logic-with-counting": "https://github.com/lefttosolve2/open-math-agents/issues/197528",
+      "opg-point-sets-with-no-empty-pentagon": "https://github.com/lefttosolve2/open-math-agents/issues/186847",
+      "arxiv-2207.08322": "https://github.com/lefttosolve2/open-math-agents/issues/198905",
+      "arxiv-2601.07453": "https://github.com/lefttosolve2/open-math-agents/issues/197799",
+      "arxiv-2509.03045": "https://github.com/lefttosolve2/open-math-agents/issues/197768",
+      "arxiv-1805.09873": "https://github.com/lefttosolve2/open-math-agents/issues/197074",
+      "wpc-hilbert-twelfth-problem": "https://github.com/lefttosolve2/open-math-agents/issues/197480",
+      "wpc-final-state-conjecture": "https://github.com/lefttosolve2/open-math-agents/issues/204345",
+      "wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron": "https://github.com/lefttosolve2/open-math-agents/issues/198835",
+      "wp-manin-conjecture": "https://github.com/lefttosolve2/open-math-agents/issues/194884",
+      "wp-bost-conjecture": "https://github.com/lefttosolve2/open-math-agents/issues/204086",
+      "arxiv-2111.02285": "https://github.com/lefttosolve2/open-math-agents/issues/197381",
+      "arxiv-2509.25938": "https://github.com/lefttosolve2/open-math-agents/issues/197774",
+      "arxiv-1905.06602": "https://github.com/lefttosolve2/open-math-agents/issues/197143",
+      "arxiv-2609.20196": "https://github.com/lefttosolve2/open-math-agents/issues/202184",
+      "arxiv-1810.03699": "https://github.com/lefttosolve2/open-math-agents/issues/198950",
+      "arxiv-2503.12231": "https://github.com/lefttosolve2/open-math-agents/issues/197726",
+      "arxiv-2501.15026": "https://github.com/lefttosolve2/open-math-agents/issues/197707",
+      "arxiv-2010.02981": "https://github.com/lefttosolve2/open-math-agents/issues/197252",
+      "arxiv-2009.10909": "https://github.com/lefttosolve2/open-math-agents/issues/197240",
+      "arxiv-1908.02259": "https://github.com/lefttosolve2/open-math-agents/issues/198955"
+    }
+  }
 }
