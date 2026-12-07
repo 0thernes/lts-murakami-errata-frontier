@@ -5,8 +5,11 @@
     "name": "Alexander Stephen Donahue",
     "orcid": "0009-0006-8168-9648",
     "email": "0_0@0thernes.art",
-    "github_lts_handle": "Right2Solve",
-    "github_primary_handle": "0thernes"
+    "github_lts_handle": "0thernes",
+    "github_primary_handle": "0thernes",
+    "lts_profile_url": "https://lefttosolve.com/a/0thernes",
+    "umbrella_repo": "https://github.com/0thernes/Right2Solve",
+    "monograph_repo": "https://github.com/0thernes/lts-murakami-errata-frontier"
   },
   "upstream_repo": "lefttosolve2/open-math-agents",
   "upstream_commit": "9db3561",

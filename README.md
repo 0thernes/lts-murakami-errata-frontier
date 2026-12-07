@@ -11,7 +11,7 @@ Commit-pinned forensic errata audit of Left to Solve (`lefttosolve2/open-math-ag
 
 ![Social Preview](docs/media/social-preview.png)
 
-> **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), `0_0@0thernes.art`, GitHub [`Right2Solve`](https://github.com/Right2Solve) / [`0thernes`](https://github.com/0thernes)).
+> **Author:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`, ORCID [`0009-0006-8168-9648`](https://orcid.org/0009-0006-8168-9648), `0_0@0thernes.art`, GitHub & LTS handle [`0thernes`](https://github.com/0thernes), umbrella repo [`0thernes/Right2Solve`](https://github.com/0thernes/Right2Solve), web [`Right2Solve.com`](https://Right2Solve.com)).
 > **Preprint Status:** Independent technical preprint (`v1.0.0`, December 7, 2026) — **not peer reviewed**. See [LIMITATIONS.md](LIMITATIONS.md) and [CLAIMS.md](CLAIMS.md) for strict trust boundaries.
 
 ---

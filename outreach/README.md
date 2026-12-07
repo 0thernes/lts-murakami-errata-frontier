@@ -1,6 +1,6 @@
 # Constructive Outreach & Upstream Remediation Dossiers (`outreach/`)
 
-> **IMPORTANT — UNSENT DRAFTS ONLY:** No external GitHub issues, pull requests, emails, or web submissions have been transmitted automatically. Every document in this directory is a factual, peer-respectful academic draft prepared for human review and manual submission by **Alexander Stephen Donahue** (ORCID `0009-0006-8168-9648`, `0_0@0thernes.art`, GitHub `Right2Solve` / `0thernes`).
+> **Note on Submission Channel:** Per owner instructions, **zero pull requests** are filed on `lefttosolve2/open-math-agents`. Verified, non-duplicate catalogue errata are filed directly via Left to Solve's official non-PR **Review Report Issue** channel (`issues/new?template=review-report.yml`) under GitHub & LTS handle **`0thernes`** (`https://lefttosolve.com/a/0thernes`), authored by **Alexander Stephen Donahue** (ORCID `0009-0006-8168-9648`, `0_0@0thernes.art`). Live filed issue URLs are tracked in [`OUTREACH_MANIFEST.json`](OUTREACH_MANIFEST.json). Scholarly email drafts remain unsent for manual review.
 
 ## Summary of Audited Targets & Auditor-Track Stake
 
@@ -27,5 +27,5 @@ All targets are pinned to `lefttosolve2/open-math-agents` commit `9db3561` (audi
 ## Files in This Directory
 
 - [`OUTREACH_MANIFEST.json`](OUTREACH_MANIFEST.json) — Machine-readable manifest of all 7 catalogue reports, 2 infrastructure patches, and 3 scholarly correspondence drafts.
-- [`LTS_REVIEW_REPORTS_459PTS.md`](LTS_REVIEW_REPORTS_459PTS.md) — Exact copy-paste-ready GitHub Review Report forms (`review-report.yml`) for all 7 catalogue targets (`459` Auditor-Track stake points) plus the 2 upstream security/soundness PR descriptions.
+- [`LTS_REVIEW_REPORTS_459PTS.md`](LTS_REVIEW_REPORTS_459PTS.md) — Exact copy-paste-ready GitHub Review Report forms (`review-report.yml`) for the 7 primary monograph targets (`459` Auditor-Track stake points) plus the expanded 8-target verbatim audit batch (`+767` pts = `1,226` total Auditor-Track stake points) and non-PR upstream soundness notes.
 - [`SCHOLARLY_CORRESPONDENCE_DRAFTS.md`](SCHOLARLY_CORRESPONDENCE_DRAFTS.md) — Polite, constructive academic correspondence drafts addressed to Daniil Rudenko (MathOverflow #326021 author), Jun Murakami & Akira Ushijima (*J. Geom.* 83, 2005), and the Left to Solve maintainers.

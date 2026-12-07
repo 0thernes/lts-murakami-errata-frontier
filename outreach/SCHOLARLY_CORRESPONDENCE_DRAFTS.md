@@ -54,7 +54,7 @@ ORCID: `0009-0006-8168-9648` | `0_0@0thernes.art`
 
 Hello Left to Solve maintainers,
 
-Thank you for building and openly publishing `lefttosolve2/open-math-agents` (we audited commit `9db3561`). As part of an independent formal-verification and auditing effort (`Right2Solve` / `0thernes`), we prepared a constructive package of reproducible findings and ready-to-apply patches:
+Thank you for building and openly publishing `lefttosolve2/open-math-agents` (we audited commit `9db3561`). As part of an independent formal-verification and auditing effort (`0thernes` / `Right2Solve.com`), we prepared a constructive package of reproducible findings and ready-to-apply patches:
 
 1. **Confirmed-proof erratum (`mo-326021`, PR #58547, 62 pts):** `statements/mo-326021.lean` inherited an `a₃ ↔ a₆` Gram-matrix misprint from MathOverflow #326021; PR #58547's disproof witness `(1,1,1,-1,2,2)` exploits only that misprint (`detClearedLTS = 0` vs true `detClearedStar = -64`), which falls under `VERIFY.md §3`. We provide both a zero-Mathlib Lean 4 proof of the true universal identity and genuine pure-integer / Eisenstein counterexamples showing the exact projective hypothesis `{c₃ ≠ 0 ∧ c₁ ≠ 0}` needed for the repaired statement.
 2. **Six pending entries already resolved in published literature (397 pts):** `opg-fixed-point-logic-with-counting` (Anderson–Dawar–Holm, *LICS 2013* / *ACM TOCL* 2015, 93 pts), `opg-point-sets-with-no-empty-pentagon` (Cibulka–Kynčl–Valtr, *SoCG 2013*, 71 pts), `arxiv-2601.07453` (60 pts), `arxiv-2509.03045` (60 pts), `arxiv-2207.08322` (57 pts, plus characteristic-2 omission), and `arxiv-1805.09873` (56 pts).
@@ -62,8 +62,8 @@ Thank you for building and openly publishing `lefttosolve2/open-math-agents` (we
    - `lib/auditstatic.ts`: Adds char-literal and guillemet states to `splitLean`, fixes multi-line `arrowIffTrap`, parenthesized `(True)`, and post-colon unused `∀` binders (reproduced live against `9db3561` in `tests/test_lts_zerodays.mjs` and verified across 100,000 UBSan C11 fuzz cases).
    - `lib/ledgercore.ts`: Adds conservation-preserving step-refutation escrow (`bounty <= penalty`), neutralizing the live 2-handle Sybil step-refutation drain (`156` unescrowed pts extracted from a `105`-pt target without closing it) while keeping honest external refuter bounties strictly positive.
 
-We are happy to file these through your preferred GitHub issue / PR workflow (`review-report.yml` and targeted PRs) and collaborate on any revisions needed for merge.
+We are filing the catalogue findings through your official GitHub Review Report issue template (`review-report.yml`) under handle `0thernes` and are happy to share the full patch bundles directly if useful.
 
 Best regards,
-Alexander Stephen Donahue (`Right2Solve` / `0thernes`)
+Alexander Stephen Donahue (`0thernes` / `Right2Solve.com`)
 ORCID: `0009-0006-8168-9648` | `0_0@0thernes.art`

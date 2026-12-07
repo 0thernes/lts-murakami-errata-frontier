@@ -16,7 +16,7 @@ This repository (`lts-murakami-errata-frontier`, v1.0.0) delivers:
 
 ## Author & Legal Hygiene
 - **Author / Copyright Holder:** `Alexander Stephen Donahue` (`Independent Researcher, Spokane, WA, USA`, ORCID `0009-0006-8168-9648`, `0_0@0thernes.art`).
-- **Never** assert `"0thernes LLC"` as a legal affiliation or copyright holder; use `Right2Solve` / `0thernes` strictly as GitHub / research handles.
+- **Never** assert `"0thernes LLC"` as a legal affiliation or copyright holder; use `0thernes` strictly as the GitHub / Left to Solve handle (and `Right2Solve` / `0thernes/Right2Solve` strictly as the project/website name, never as a separate GitHub user profile).
 - **Dual License:** Code under `Apache-2.0` (`LICENSE`); manuscripts, PDFs, outreach, datasets, and docs under `CC-BY-4.0` (`LICENSE-DOCS`).
 
 ## One-Word Commands (`justfile`)

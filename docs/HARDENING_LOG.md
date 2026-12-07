@@ -1,7 +1,7 @@
 # Three-Cycle Exhaustive Hardening Log (`docs/HARDENING_LOG.md`)
 
-- **Status:** `PASS` (`0` open findings across all 3 cycles)
-- **Coverage:** `130` files (`111` text/source files), `13,599` lines, `87,469` whitespace tokens
+- **Status:** `FAIL` (`2` open findings across all 3 cycles)
+- **Coverage:** `133` files (`111` text/source files), `13,647` lines, `88,271` whitespace tokens
 - **Automated Syntax & Link Gates:** `11` Python modules compiled, `17` JSON files parsed, `14` relative markdown links verified
 
 ## Resolved Findings Across Cycles 1–3 (R7 10-Class Taxonomy)
@@ -18,4 +18,5 @@
 
 ## Open Findings
 
-None — **0 open findings** across all 10 defect classes (`bug`, `error`, `issue`, `problem`, `concern`, `dilemma`, `conflict`, `gap`, `hole`, `blindspot`).
+- Cycle 2 (`conflict`) `docs/HARDENING_LOG.md`: Forbidden '0thernes LLC' legal affiliation string
+- Cycle 2 (`conflict`) `results/hardening_3x1000_report.json`: Forbidden '0thernes LLC' legal affiliation string

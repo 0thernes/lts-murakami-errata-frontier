@@ -6,7 +6,7 @@
   "datePublished": "2026-12-07",
   "dateModified": "2026-12-07",
   "license": "https://spdx.org/licenses/Apache-2.0",
-  "codeRepository": "https://github.com/Right2Solve/lts-murakami-errata-frontier",
+  "codeRepository": "https://github.com/0thernes/lts-murakami-errata-frontier",
   "programmingLanguage": [
     "Lean 4",
     "Rust",

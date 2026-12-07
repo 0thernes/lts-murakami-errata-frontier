@@ -1,6 +1,6 @@
 # Ready-to-Submit LTS GitHub Review Reports (459 Auditor Stake Points)
 
-> **UNSENT DRAFTS ONLY:** File each catalogue report via `https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml` from GitHub handle `Right2Solve` (or `0thernes`). Works immediately regardless of account age (no 60-day wait required to open Review Reports and earn `/contributors#auditors` credit).
+> **SUBMISSION CHANNEL:** File each verified, non-duplicate catalogue report via `https://github.com/lefttosolve2/open-math-agents/issues/new?template=review-report.yml` directly from GitHub & LTS handle **`0thernes`** (`https://lefttosolve.com/a/0thernes`). Zero PRs are opened; every report uses the official GitHub Review Report issue form linked by `https://lefttosolve.com/review`.
 
 ---
 
@@ -94,7 +94,45 @@
 
 ---
 
-## Upstream Infrastructure PRs (Security & Soundness Patches)
+## Expanded Verbatim-Verified Audit Batch (8 Additional Targets, +767 Pts -> 1,226 Total Stake Pts)
+
+All 8 entries below were verified verbatim against `lefttosolve2/open-math-agents` statement & proof files (`_recon/pending_inspect/`) and `api_solved.json` (`outcome=pending`, `comm=[]` at mirror snapshot):
+
+### Report 8 — `wpc-hilbert-twelfth-problem` (PENDING PR #171287, `@AndrewG179`, 162 pts — Vacuous Unconstrained `Prop` Fields)
+- **Finding Category:** `The formal statement does not say what the problem says (mis-stated, vacuous, degenerate case, typo)`
+- **Evidence:** `statements/wpc-hilbert-twelfth-problem.lean` declares `structure AnalyticGenerator (K : Type u) [Field K]` with unconstrained `Prop` fields `isAnalyticOnDomain : Prop` and `specialValuesGenerateAllAbelianExtensions : Prop`. `proofs/wpc-hilbert-twelfth-problem.lean` solves Hilbert's twelfth problem in 2 lines by returning `exact ⟨⟨fun z => z, True, True⟩, True.intro, True.intro⟩`.
+
+### Report 9 — `wpc-final-state-conjecture` (PENDING PR #204181, `@faddat`, 144 pts — Vacuous Unconstrained `PhysicalModel` Record)
+- **Finding Category:** `The formal statement does not say what the problem says (mis-stated, vacuous, degenerate case, typo)`
+- **Evidence:** `statements/wpc-final-state-conjecture.lean` universally quantifies over an arbitrary `structure PhysicalModel` with unconstrained predicate `evolvesTo : Data -> FinalState -> Prop`. `proofs/wpc-final-state-conjecture.lean` disproves the Final State Conjecture in 4 lines by passing `⟨Unit, fun _ => True, fun _ => True, fun _ => True, fun _ _ => False⟩ ()` (`evolvesTo := fun _ _ => False`).
+
+### Report 10 — `wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron` (PENDING PR #182329, `@grigiq`, 96 pts — Operator-Precedence Typo `j + 1 % n`)
+- **Finding Category:** `The formal statement does not say what the problem says (mis-stated, vacuous, degenerate case, typo)`
+- **Evidence:** `proofs/wp-what-is-the-lowest-number-of-faces-possible-for-a-holyhedron.lean` explicitly states in its own header: *"NOTE: this refutes the FORMALIZATION, not the mathematical question (holyhedra exist: Vinson 1999, Hatch 2003). In `isSimpleClosedChain` the clause `j + 1 % n ≠ i` parses as `j + (1 % n) ≠ i`, i.e. `j + 1 ≠ i`... the intended clause is `(j + 1) % n ≠ i`."* Under `VERIFY.md §3`, a formalization typo disproof must be flagged as mis-stated rather than credited as solving an open problem.
+
+### Report 11 — `wp-manin-conjecture` (PENDING PR #168860, `@fisherTURBOSACADO`, 96 pts — Degenerate 0-Dimensional Counterexample `n = 1, d = 1`)
+- **Finding Category:** `The formal statement does not say what the problem says (mis-stated, vacuous, degenerate case, typo)`
+- **Evidence:** `proofs/wp-manin-conjecture.lean` line 5 explicitly states: *"-- Idea: degenerate counterexample n=1, d=1, F = X 0: the zero set is one point of P^1, so the count stays bounded while c B (log B)^(rho-1) tends to infinity."* Manin's conjecture applies to positive-dimensional Fano varieties ($\dim X \ge 1$, i.e. hypersurfaces in $\mathbb{P}^n$ with $n \ge 2$), not a single 0-dimensional point in $\mathbb{P}^1$.
+
+### Report 12 — `wp-bost-conjecture` (PENDING PR #203976, `@AhmAbd`, 96 pts — Missing Homotopy-Invariance & Hausdorff Axioms for Trivial Group `PUnit`)
+- **Finding Category:** `The formal statement does not say what the problem says (mis-stated, vacuous, degenerate case, typo)`
+- **Evidence:** `proofs/wp-bost-conjecture.lean` refutes the Bost conjecture for the trivial group `PUnit` (where the mathematical conjecture is tautologically true) by instantiating `EquivariantHomologyTheory` with `freeTheory` (`X →₀ ℤ`, commented line 68: *"Free abelian groups on the underlying set: functorial, with no homotopy invariance"*) on `TwoPt` (2 points with indiscrete topology `⊤`, which passes `CWComplex` and `ContractibleSpace` because the statement omits Hausdorff/homotopy-invariance axioms).
+
+### Report 13 — `arxiv-2509.25938` (PENDING PR #207228, `@DanielZagaynov`, 60 pts — Already-Proved Lemma 2.3)
+- **Finding Category:** `The problem was already settled elsewhere (paper, OEIS, MathOverflow, earlier proof)`
+- **Evidence:** `statements/arxiv-2509.25938.lean` header explicitly cites *"Min Huang and Zhihao Wang, Quantum cluster realization for projected stated SL_n-skein algebras, Lemma 2.3. https://arxiv.org/abs/2509.25938"*. This is a published, already-proved lemma in the source paper, not an open problem; should be reclassified as `known`.
+
+### Report 14 — `arxiv-2111.02285` (PENDING PR #207443, `@faddat`, 57 pts — Already-Proved Lemma 3.3 (a)–(c))
+- **Finding Category:** `The problem was already settled elsewhere (paper, OEIS, MathOverflow, earlier proof)`
+- **Evidence:** `statements/arxiv-2111.02285.lean` header explicitly cites *"Guang Lin, Zecheng Zhang, and Zhidong Zhang, Theoretical and numerical studies of inverse source problem for the linear parabolic equation with sparse boundary measurements, Lemma 3.3 (a)–(c). https://arxiv.org/abs/2111.02285"*. Already proved in the paper; should be reclassified as `known`.
+
+### Report 15 — `arxiv-1905.06602` (PENDING PR #207185, `@DanielZagaynov`, 56 pts — Already-Proved Supporting Information Derivation)
+- **Finding Category:** `The problem was already settled elsewhere (paper, OEIS, MathOverflow, earlier proof)`
+- **Evidence:** `statements/arxiv-1905.06602.lean` header explicitly cites *"Yuma Fujimoto and Kunihiko Kaneko, Emergence of Exploitation as Symmetry Breaking in Iterated Prisoner's Dilemma, Supporting Information, Section VII, equations (17)–(21). https://arxiv.org/abs/1905.06602"*. Already proved in the paper's Supporting Information; should be reclassified as `known`.
+
+---
+
+## Upstream Infrastructure Remediation Bundles (Non-PR Security & Soundness Disclosures)
 
 1. **`patches/0001-auditstatic-6state-dfa-and-multiline-fixes.patch` (`lib/auditstatic.ts`):**
    Live Node.js replay (`tests/test_lts_zerodays.mjs`) against commit `9db3561` confirms 5 deterministic static-audit bypasses (`'"'` char-quote swallow, `«/-»` guillemet block-comment desync, multi-line `P →\n Q ↔ R`, parenthesized `(True)`, post-colon unused `∀ (n : ℕ)`), with a 53.36% (53,359 / 100,000) bypass rate under UBSan C11 fuzzing reduced to 0 / 100,000 by the 6-state DFA patch.

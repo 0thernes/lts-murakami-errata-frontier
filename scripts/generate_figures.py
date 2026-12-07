@@ -278,7 +278,7 @@ def make_social_preview(poly: dict, sixk: dict) -> None:
         ax.text(x0 + 0.015, 0.35, title, color=col, fontsize=14.5, fontweight="bold", family="sans-serif")
         ax.text(x0 + 0.015, 0.22, sub, color="#E2E8F0", fontsize=10.5, family="sans-serif", linespacing=1.45)
 
-    ax.text(0.05, 0.06, "github.com/Right2Solve  ·  github.com/0thernes  ·  Apache-2.0 (code) / CC-BY-4.0 (paper & docs)",
+    ax.text(0.05, 0.06, "github.com/0thernes/lts-murakami-errata-frontier  ·  Right2Solve.com  ·  Apache-2.0 (code) / CC-BY-4.0 (paper & docs)",
             color="#94A3B8", fontsize=11, family="sans-serif")
     fig.savefig(MEDIA_DIR / "social-preview.png", dpi=100)
     plt.close(fig)

@@ -1,4 +1,4 @@
-# MASTER ADVERSARIAL RESEARCH, ERRATA & FRONTIER ENGINEERING PROMPT (v3.0 — `Right2Solve` / `0thernes`)
+# MASTER ADVERSARIAL RESEARCH, ERRATA & FRONTIER ENGINEERING PROMPT (v3.0 — `0thernes` / `Right2Solve`)
 
 > Copy-paste this clean, hardened prompt into any new Antigravity session — or paste it into any of your 10 existing LTS audit threads with the optional **[UPGRADE EXISTING THREAD ADDENDUM]** at the bottom to elevate them to full Build Standard v1.2.0 + Playbook v1.3 + 6-Kernel + 10-Engine + 3-Cycle Hardening compliance.
 
@@ -13,7 +13,7 @@
 - **Author / Legal Copyright Holder:** Alexander Stephen Donahue (`Independent Researcher, Spokane, WA, USA`)
 - **ORCID:** `0009-0006-8168-9648` (`https://orcid.org/0009-0006-8168-9648`)
 - **Email / Web:** `0_0@0thernes.art` · `https://Right2Solve.com` · `https://0thernes.art`
-- **GitHub Handles:** `Right2Solve` (dedicated LTS / Right2Solve operations; display name `Alexander Stephen Donahue`) and `0thernes` (research lab archive — NEVER assert `"0thernes LLC"` as a legal affiliation or copyright holder).
+- **GitHub & LTS Handle:** `0thernes` (`https://github.com/0thernes`, LTS profile `https://lefttosolve.com/a/0thernes`; umbrella repo `https://github.com/0thernes/Right2Solve` — NEVER create a separate `Right2Solve` GitHub profile and NEVER assert `"0thernes LLC"` as a legal affiliation or copyright holder).
 - **Dual License:** All code under `Apache-2.0` (`LICENSE`); all manuscripts, PDFs, outreach dossiers, datasets, and documentation under `CC-BY-4.0` (`LICENSE-DOCS`).
 - **Canonical Workspace Root:** `Z:\[Vibe Coded (AI)]\ANTIGRAVITY\FUCK LTS WE RIDE OR DIE BRO\<new-project-slug>` (ReFS Dev Drive; ALWAYS pass `-LiteralPath` in PowerShell file cmdlets due to `[Vibe Coded (AI)]`). NEVER touch active sibling threads' folders without explicit approval.
 
@@ -75,8 +75,8 @@ Do NOT merely find isolated bugs — formally **repair and solve** the underlyin
    - Generate 4 vector/high-DPI figures directly from verified JSON receipts (`paper/figures/`).
    - Compile `paper/main.tex` via Tectonic (`-X compile`) with zero undefined references/citations, zero missing glyphs, `0.00 pt` overfull/underfull hboxes, running author/ORCID footers, Page-1 "How to Cite" BibTeX box, explicit "Not peer reviewed" & epistemic boundary disclosures, CRediT + AI disclosure, and clean-room `dist/arxiv_submission.tar.gz`.
    - **Visually inspect EVERY rendered PDF page and PNG figure** to catch any layout, clipping, or overlap defects.
-5. **Academic Diplomacy Outreach (`outreach/` — UNSENT DRAFTS ONLY):**
-   - Prepare ready-to-paste LTS GitHub Review Report forms (`review-report.yml`) with exact Auditor-Track stake point tallies, plus polite, factual scholarly correspondence drafts to original paper/MO authors and LTS maintainers. NEVER auto-send emails or auto-post external issues/PRs without explicit human approval.
+5. **Academic Diplomacy & Non-PR Direct LTS Review Reporting (`outreach/`):**
+   - Prepare and (when authorized by the owner) file strictly verified, non-duplicate LTS GitHub **Review Report Issues** (`issues/new?template=review-report.yml`) directly under **`0thernes`** (NO PRs to `lefttosolve2/open-math-agents`), plus keep polite scholarly correspondence drafts for original paper/MO authors. NEVER exploit live vulnerabilities or file unverified claims.
 6. **16-Layer Provenance & Build Standard v1.2.0 Artifacts:**
    - Full root metadata (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `README.md` with verbatim `#print axioms` drift-checked by CI, `CLAIMS.md`, `LIMITATIONS.md`, `REPLICATION.md`, `CHANGELOG.md`, `ROADMAP.md`, `SECURITY.md`, `SUPPORT.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `THIRD_PARTY_NOTICES.md`, `NOTICE`, `CITATION.cff`, `.zenodo.json`, `codemeta.json`, `did.json`, `llms.txt`, `repo.yaml` schema-validated, `VERSION`, `LICENSE`, `LICENSE-DOCS`, `justfile`, `.gitleaks.toml`, `.github/workflows/ci.yml`, `dist/CHECKSUMS.sha256`, `MANIFEST.sha256`).
 
